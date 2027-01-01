@@ -182,6 +182,27 @@ def test_sign_then_verify_roundtrip_and_tamper_detection(tmp_path):
     assert not minisign_py.verify(pubkey, sig, reg.read_bytes())
 
 
+def test_check_signature_require_mode_rejects_stale_signature(tmp_path, monkeypatch):
+    # R4 的拒绝路径：索引改动后签名过期 —— require 模式必须红，advisory（PR）模式只告警不红
+    import validate_registry as vr
+    seed, pubkey = make_keypair()
+    reg = tmp_path / "registry.json"
+    reg.write_bytes(b'{\n  "schema": "anur-registry-v1"\n}\n')
+    sig = tmp_path / "registry.json.minisig"
+    sig.write_text(sign_registry.sign(reg.read_bytes(), seed, pubkey), encoding="ascii")
+    monkeypatch.setattr(vr.rc, "REGISTRY_PATH", reg)
+    monkeypatch.setattr(vr.rc, "SIG_PATH", sig)
+    monkeypatch.setattr(vr, "TRUSTED_PUBKEYS", [pubkey])
+    assert vr.check_signature(require=True) == []
+    reg.write_bytes(b'{\n  "schema": "anur-registry-v1",\n  "x": 1\n}\n')
+    stale = vr.check_signature(require=True)
+    assert len(stale) == 1 and stale[0].startswith("R4 ")
+    assert vr.check_signature(require=True, advisory=True) == []
+    sig.unlink()
+    assert len(vr.check_signature(require=True)) == 1
+    assert vr.check_signature(require=False) == []
+
+
 def test_sign_rejects_mismatched_seed():
     seed, _ = make_keypair()
     other_pub = "untrusted comment: other\n" + base64.b64encode(minisign_py.MAGIC + b"\x00" * 8 + b"\x02" * 32).decode() + "\n"
@@ -254,5 +275,8 @@ def test_download_refuses_non_allowlisted_host():
 
 
 def test_validate_registry_cli_on_repo(tmp_path, monkeypatch):
+    # 与 CI 的 PR 语义一致：改动索引的 PR 在合并前必然是「签名过期」态（签名只能在合并后重签），
+    # 这里按 --signature-advisory 跑 —— 验签照做但不当作失败；签名的强制校验由 main 推送与
+    # Publish Official 的 --require-signature 负责（check_signature 的拒绝路径另有专门用例）。
     import validate_registry as vr
-    assert vr.main_with(["--schema"]) == 0
+    assert vr.main_with(["--schema", "--signature-advisory"]) == 0

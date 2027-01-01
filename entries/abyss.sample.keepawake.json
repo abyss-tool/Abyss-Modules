@@ -1,0 +1,16 @@
+{
+  "id": "abyss.sample.keepawake",
+  "name": "临时不息屏",
+  "version": "1.0.0",
+  "kind": "tool",
+  "category": "system",
+  "summary": "把屏幕超时临时改为 10 / 30 / 60 分钟，1 小时后恢复原值",
+  "description": "ANUR-1 官方模块：声明 settings.system.write（L1，自动回滚）写 screen_off_timeout，先读当前值显示在卡片上，再按选定的分钟数写入；宿主登记回滚票，1 小时后恢复原值。没有 Shizuku / Root 时走演示分支。随 APK 内置，从仓库安装不需要下载。",
+  "author": { "name": "Abyss 示例", "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc=" },
+  "capabilities": ["ui.toast", "settings.system.read", "settings.system.write"],
+  "minApp": "0.12.80",
+  "official": true,
+  "builtin": true,
+  "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/keepawake",
+  "publishedAt": "2027-01-02"
+}
