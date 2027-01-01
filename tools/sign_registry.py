@@ -26,7 +26,7 @@ def sign(registry_bytes: bytes, seed_text: str, pubkey_text: str) -> str:
     seed, keynum, _ = minisign_py.load_seed(seed_text, pubkey_text)
     sig = minisign_py.sign_message(
         seed, keynum, registry_bytes,
-        "untrusted comment: signature from abyss release key",
+        "signature from abyss release key",
         "timestamp:0\tfile:registry.json",
     )
     if not minisign_py.verify(pubkey_text, sig, registry_bytes):
