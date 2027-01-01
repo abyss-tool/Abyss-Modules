@@ -236,6 +236,16 @@ def test_check_rejects_tampered_bytes_and_key_swap(tmp_path):
     assert any(x.startswith("P4") for x in verify_package.check(under_reported, data))
 
 
+def test_official_entry_download_is_derived_for_package_check(tmp_path):
+    data = (ROOT / "build" / "official" / "battery-report.anur").read_bytes() if (ROOT / "build" / "official" / "battery-report.anur").exists() else None
+    official = json.loads((ROOT / "entries" / "abyss.sample.battery.json").read_text(encoding="utf-8"))
+    assert "download" not in official
+    module = rc.registry_entry(official, TABLE, PINS)
+    assert module["download"]["url"] == rc.official_url(official["id"], official["version"])
+    if data is not None:
+        assert verify_package.check(module, data) == []
+
+
 def test_download_refuses_non_allowlisted_host():
     with pytest.raises(rc.RegistryError):
         verify_package.download("https://evil.example/pkg.anur")

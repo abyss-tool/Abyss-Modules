@@ -136,8 +136,10 @@ def main_with(argv: list[str] | None = None) -> int:
             if e["official"] and not args.verify_official_packages:
                 continue  # 官方包由 Publish Official 工作流在 Release 就绪后校验
             try:
-                data = verify_package.download(e["download"]["url"], args.token)
-                errors += [f"R5 [{e['id']}] {x}" for x in verify_package.check(e, data)]
+                # 官方条目的 download 由固定表推导（registry_entry 补齐），社区条目原样
+                module = rc.registry_entry(e, table, pins)
+                data = verify_package.download(module["download"]["url"], args.token)
+                errors += [f"R5 [{e['id']}] {x}" for x in verify_package.check(module, data)]
                 print(f"[gate] ✓ 包校验通过：{e['id']}")
             except rc.RegistryError as ex:
                 errors.append(f"R5 [{e['id']}] {ex}")
