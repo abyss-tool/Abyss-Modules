@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安全问题（私有报告）
+    url: https://github.com/abyss-tool/Abyss-Modules/security/advisories/new
+    about: 恶意模块、签名 / 校验绕过、沙箱逃逸 —— 请勿公开提交
+  - name: 宿主 App 的问题
+    url: https://github.com/abyss-tool/Abyss-Tools/issues/new/choose
+    about: Abyss Tools 本身的 bug 与功能建议请到宿主仓库

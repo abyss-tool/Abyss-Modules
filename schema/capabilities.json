@@ -1,0 +1,102 @@
+{
+  "schema": "anur-capabilities-v1",
+  "count": 24,
+  "capabilities": {
+    "bus.emit": {
+      "risk": "L0",
+      "summary": "向总线发一条消息"
+    },
+    "bus.subscribe": {
+      "risk": "L0",
+      "summary": "订阅总线事件"
+    },
+    "device.battery": {
+      "risk": "L1",
+      "summary": "伪装电量状态"
+    },
+    "device.status": {
+      "risk": "L0",
+      "summary": "读电量与供电状态"
+    },
+    "display.brightness.read": {
+      "risk": "L0",
+      "summary": "读屏幕亮度"
+    },
+    "display.density": {
+      "risk": "L1",
+      "summary": "改显示密度（DPI）"
+    },
+    "display.size": {
+      "risk": "L2",
+      "summary": "改显示分辨率"
+    },
+    "media.tone": {
+      "risk": "L0",
+      "summary": "播放一个提示音"
+    },
+    "media.volume": {
+      "risk": "L1",
+      "summary": "设一路音量"
+    },
+    "net.fetch": {
+      "risk": "L0",
+      "summary": "发起一次 HTTPS GET 请求"
+    },
+    "pkg.freeze": {
+      "risk": "L1",
+      "summary": "冻结一个应用（挂起）"
+    },
+    "pkg.hide": {
+      "risk": "L2",
+      "summary": "隐藏一个应用"
+    },
+    "pkg.info": {
+      "risk": "L0",
+      "summary": "查应用是否安装与版本"
+    },
+    "pkg.list": {
+      "risk": "L0",
+      "summary": "列出已安装应用"
+    },
+    "settings.global.read": {
+      "risk": "L0",
+      "summary": "读 global 设置"
+    },
+    "settings.global.write": {
+      "risk": "L1",
+      "summary": "写 global 设置"
+    },
+    "settings.secure.read": {
+      "risk": "L0",
+      "summary": "读 secure 设置"
+    },
+    "settings.secure.write": {
+      "risk": "L1",
+      "summary": "写 secure 设置"
+    },
+    "settings.system.read": {
+      "risk": "L0",
+      "summary": "读 system 设置"
+    },
+    "settings.system.write": {
+      "risk": "L1",
+      "summary": "写 system 设置"
+    },
+    "ui.haptic": {
+      "risk": "L0",
+      "summary": "让设备震一下"
+    },
+    "ui.notify": {
+      "risk": "L0",
+      "summary": "发一条通知"
+    },
+    "ui.open": {
+      "risk": "L0",
+      "summary": "打开链接或应用"
+    },
+    "ui.toast": {
+      "risk": "L0",
+      "summary": "弹一条短提示"
+    }
+  }
+}

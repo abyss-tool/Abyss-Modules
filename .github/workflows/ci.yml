@@ -1,0 +1,60 @@
+name: Registry CI
+
+# 注册表门禁：PR 与 main 推送同一套判据（AGENTS 纪律：合并判决唯一事实源是 Actions）。
+#   语法编译 → 门禁脚本自测（坏输入必须被拒）→ 内置官方模块与宿主固定表比对
+#   → 注册表门禁（Schema / 条目 / 派生产物零漂移 / 能力表 ↔ 宿主源码 / 签名）
+#   → 社区条目逐个下载包做 P1~P4 校验。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: registry-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: 注册表门禁
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install deps (pynacl 验签 / jsonschema Schema / pytest 单测)
+        run: python3 -m pip install --quiet pynacl jsonschema pytest
+
+      - name: Python syntax pre-check (py_compile all tools)
+        run: python3 -m py_compile tools/*.py
+
+      - name: Unit tests (gate scripts & sign/verify round trip)
+        run: python3 -m pytest tests/ -q
+
+      - name: Sync official built-in modules from host (pins must match)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/sync_official.py --token "$GITHUB_TOKEN"
+
+      - name: Validate registry (schema / drift / host capability table / signature / community packages)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXTRA=""
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            EXTRA="--signature-advisory"
+          fi
+          python3 tools/validate_registry.py \
+            --schema --cross-check --verify-packages \
+            --token "$GITHUB_TOKEN" $EXTRA

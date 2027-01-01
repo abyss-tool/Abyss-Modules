@@ -1,0 +1,21 @@
+{
+  "schema": "anur-builtin-pins-v1",
+  "source": {
+    "repo": "abyss-tool/Abyss-Tools",
+    "ref": "6e70959c1639311d06fa356a54b2449eacdc52eb"
+  },
+  "pins": {
+    "abyss.sample.battery": {
+      "asset": "battery-report.anur",
+      "sha256": "0cb23aa13fa3297f0b3fbd674472f1424c860395bda69bbf8daa43cf4b8f5c08",
+      "version": "1.2.0",
+      "sizeBytes": 3327
+    },
+    "abyss.sample.perfmode": {
+      "asset": "perf-mode.anur",
+      "sha256": "9d77f90fa15576be5e56a1fc72de0ddeed35b6685d6d78f21b0d048d294933b4",
+      "version": "1.2.0",
+      "sizeBytes": 5321
+    }
+  }
+}

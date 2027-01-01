@@ -1,0 +1,16 @@
+{
+  "id": "abyss.sample.perfmode",
+  "name": "一键提速",
+  "version": "1.2.0",
+  "kind": "toy",
+  "category": "performance",
+  "summary": "一键把三个动画时长写成档位值，120 秒自动回滚",
+  "description": "ANUR-1 官方示例：声明 settings.global.write（L1，自动回滚）与降级链。没有 Shizuku / Root 时脚本读到降级标记改走演示分支，一条设置都不写。卡片带档位下拉与按钮，附柔和 / 均衡 / 急速三组参数预设。",
+  "author": { "name": "Abyss 示例", "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc=" },
+  "capabilities": ["ui.toast", "settings.global.read", "settings.global.write"],
+  "minApp": "0.12.80",
+  "official": true,
+  "builtin": true,
+  "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/perf-mode",
+  "publishedAt": "2026-12-19"
+}

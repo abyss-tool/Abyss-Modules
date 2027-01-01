@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/abyss-tool/Abyss-Modules/blob/main/schema/anur-registry-entry-v1.schema.json",
+  "title": "anurjs registry entry (anur-registry-entry-v1)",
+  "description": "One module's registration file: entries/<id>.json. Semantic rules that JSON Schema cannot express (capability table membership, builtin pin equality, package ↔ entry consistency) live in tools/registry_common.py and tools/verify_package.py and are enforced by CI.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "version", "kind", "category", "summary", "author", "capabilities", "minApp", "official", "builtin", "source", "publishedAt"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.]{3,255}$",
+      "description": "Reverse-domain module id; must equal the package manifest id and the file name (<id>.json)."
+    },
+    "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "version": { "$ref": "#/$defs/semver" },
+    "kind": { "enum": ["tool", "toy", "game"] },
+    "category": { "enum": ["system", "performance", "battery", "network", "media", "automation", "data", "dev", "toy", "game"] },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "maxLength": 600 },
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "key"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "key": { "type": "string", "pattern": "^ed25519:[A-Za-z0-9+/]{43}=$" }
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9]*){1,3}$", "maxLength": 32 },
+      "description": "Must be a superset of the package manifest's capabilities; every tag must exist in schema/capabilities.json."
+    },
+    "minApp": { "$ref": "#/$defs/semver" },
+    "official": { "type": "boolean", "description": "Built and published by this repository's maintainers." },
+    "builtin": { "type": "boolean", "description": "Bundled with the host APK; bytes must match official/pins.json. Requires official=true." },
+    "source": { "$ref": "#/$defs/httpsUrl" },
+    "homepage": { "$ref": "#/$defs/httpsUrl" },
+    "download": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "sha256", "sizeBytes"],
+      "description": "Required for community entries; optional for official entries (derived from official/pins.json).",
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://github\\.com/[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+/releases/download/[A-Za-z0-9_.+-]+/[A-Za-z0-9_.+-]+\\.anur$"
+        },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "sizeBytes": { "type": "integer", "minimum": 1, "maximum": 8388608 }
+      }
+    },
+    "publishedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+  },
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-((?:0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9][0-9]*|[0-9]*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$"
+    },
+    "httpsUrl": { "type": "string", "pattern": "^https://[^\\s\"'<>\\\\]{1,300}$" }
+  }
+}

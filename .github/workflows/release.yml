@@ -1,0 +1,113 @@
+name: Publish Official
+
+# 官方模块发布 + 索引签名（main 专属；PR 上只做 dry-run 预演）。
+#   1. 按 official/sources.lock.json 取回宿主内置资产（哈希必须等于固定表）；
+#   2. 幂等发布：Release <id>-v<version> 与资产 <id>-<version>.anur 不存在则创建，
+#      存在则读回断言字节一致；
+#   3. 门禁：全部条目（含官方包）下载校验 + 签名必须可验；
+#   4. 签名：本仓配置了 RELEASE_SIGNING_KEY 时，索引有变化则重签并提交；
+#      未配置时索引必须已经是有效签名态（否则第 3 步已经红灯）——
+#      维护者可改用宿主仓 Abyss-Tools 的「Sign Anur Registry」工作流产出签名后提交。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'entries/**'
+      - 'official/**'
+      - 'schema/**'
+      - 'tools/**'
+      - 'registry.json'
+      - '.github/workflows/release.yml'
+  workflow_dispatch: {}
+
+concurrency:
+  group: publish-official
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: 发布官方模块资产
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pynacl + jsonschema
+        run: python3 -m pip install --quiet pynacl jsonschema
+
+      - name: Sync official built-in modules from host
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/sync_official.py --token "$GITHUB_TOKEN"
+
+      - name: Publish releases (idempotent) + read-back assertion
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/publish_official.py
+
+      - name: Validate (all packages incl. official, signature required)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 tools/validate_registry.py \
+            --schema --cross-check --verify-packages --verify-official-packages \
+            --require-signature --token "$GITHUB_TOKEN"
+
+  sign:
+    name: 索引签名（配置了 RELEASE_SIGNING_KEY 时）
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pynacl
+        run: python3 -m pip install --quiet pynacl
+
+      - name: Re-sign registry.json when the key is configured
+        env:
+          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+        run: |
+          if [ -z "$RELEASE_SIGNING_KEY" ]; then
+            echo "::warning::本仓未配置 RELEASE_SIGNING_KEY —— 跳过重签（索引已由 publish 作业断言为有效签名态）。"
+            echo "SIGNED=0" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          SIGNING_DIR="$RUNNER_TEMP/abyss-manifest-signing"
+          mkdir -p "$SIGNING_DIR"
+          printf '%s' "$RELEASE_SIGNING_KEY" > "$SIGNING_DIR/seed.txt"
+          python3 tools/sign_registry.py --seed-file "$SIGNING_DIR/seed.txt"
+          rm -f "$SIGNING_DIR/seed.txt"
+          echo "SIGNED=1" >> "$GITHUB_ENV"
+
+      - name: Commit & push signature (if changed)
+        if: env.SIGNED == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry.json.minisig
+          if git diff --cached --quiet; then
+            echo "[sign] 签名无变化"
+          else
+            git commit -m "chore(registry): 重签 registry.json.minisig [skip ci]"
+            git push origin main
+            echo "[sign] ✓ 签名已更新"
+          fi

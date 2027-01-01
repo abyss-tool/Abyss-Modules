@@ -1,0 +1,65 @@
+{
+  "schema": "anur-registry-v1",
+  "registryVersion": "1.0.0",
+  "generatedAt": "2026-12-19T00:00:00Z",
+  "modules": [
+    {
+      "id": "abyss.sample.battery",
+      "name": "电量播报",
+      "version": "1.2.0",
+      "kind": "toy",
+      "category": "battery",
+      "summary": "每 30 分钟后台读一次电量并发一条通知",
+      "description": "ANUR-1 官方示例：只声明 L0 只读能力（device.status / ui.notify），带 interval 触发器，用来演示后台运行只放行 L0。卡片显示电量进度与「立即播报」按钮。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "ui.notify",
+        "device.status"
+      ],
+      "risk": "L0",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/battery-report",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.battery-v1.2.0/abyss.sample.battery-1.2.0.anur",
+        "sha256": "0cb23aa13fa3297f0b3fbd674472f1424c860395bda69bbf8daa43cf4b8f5c08",
+        "sizeBytes": 3327
+      },
+      "publishedAt": "2026-12-19"
+    },
+    {
+      "id": "abyss.sample.perfmode",
+      "name": "一键提速",
+      "version": "1.2.0",
+      "kind": "toy",
+      "category": "performance",
+      "summary": "一键把三个动画时长写成档位值，120 秒自动回滚",
+      "description": "ANUR-1 官方示例：声明 settings.global.write（L1，自动回滚）与降级链。没有 Shizuku / Root 时脚本读到降级标记改走演示分支，一条设置都不写。卡片带档位下拉与按钮，附柔和 / 均衡 / 急速三组参数预设。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "settings.global.read",
+        "settings.global.write"
+      ],
+      "risk": "L1",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/perf-mode",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.perfmode-v1.2.0/abyss.sample.perfmode-1.2.0.anur",
+        "sha256": "9d77f90fa15576be5e56a1fc72de0ddeed35b6685d6d78f21b0d048d294933b4",
+        "sizeBytes": 5321
+      },
+      "publishedAt": "2026-12-19"
+    }
+  ]
+}

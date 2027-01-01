@@ -1,0 +1,17 @@
+name: 提交模块时遇到问题
+description: PR 的 Registry CI 报错、字段不明白、发布流程卡住
+title: "[求助] <一句话描述>"
+labels: ["help wanted"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 遇到的问题
+      description: 贴出 CI 的报错原文（::error:: 行）
+    validations:
+      required: true
+  - type: input
+    id: entry
+    attributes:
+      label: 相关条目 / PR
+      description: entries/<id>.json 或 PR 编号

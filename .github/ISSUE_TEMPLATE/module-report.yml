@@ -1,0 +1,31 @@
+name: 举报模块（违反发布政策）
+description: 某个已登记的模块违反 policy/README.md（冒充、夹带无关特权、恶意行为等）
+title: "[举报] <模块 id>"
+labels: ["moderation"]
+body:
+  - type: input
+    id: module
+    attributes:
+      label: 模块 id
+      description: 注册表条目的 id（如 com.example.foo）
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 违反的政策
+      options:
+        - 冒充他人 / 官方模块
+        - 与声明能力无关的特权操作或混淆代码
+        - 恶意 / 间谍行为
+        - 条目信息失真（源码、作者、版本）
+        - 其他（见 policy/README.md §2）
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据
+      description: 复现步骤、包的哈希、相关代码位置或截图
+    validations:
+      required: true
