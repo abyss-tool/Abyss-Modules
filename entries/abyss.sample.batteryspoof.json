@@ -1,0 +1,16 @@
+{
+  "id": "abyss.sample.batteryspoof",
+  "name": "电量伪装",
+  "version": "1.0.0",
+  "kind": "toy",
+  "category": "battery",
+  "summary": "用 dumpsys battery 伪装成电量耗尽 / 低电量 / 拔电 / 充满 / 充电中，10 分钟自动恢复",
+  "description": "ANUR-1 官方模块：声明 device.battery（L1，自动回滚）与 device.status（L0）。卡片先读真实电量，再按选定形态写入伪装状态；宿主登记回滚票，10 分钟后 dumpsys battery reset 恢复。没有 Shizuku / Root 时走演示分支。随 APK 内置，从仓库安装不需要下载。",
+  "author": { "name": "Abyss 示例", "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc=" },
+  "capabilities": ["ui.toast", "device.status", "device.battery"],
+  "minApp": "0.12.80",
+  "official": true,
+  "builtin": true,
+  "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/battery-spoof",
+  "publishedAt": "2027-01-02"
+}

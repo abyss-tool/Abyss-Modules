@@ -4,6 +4,15 @@
 单个模块的版本变化见 `entries/` 与各模块自己的 Release，不在此登记。
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，日期用 UTC。
 
+## [1.0.1] - 2027-01-02
+
+### 修复
+
+- 门禁自测 `test_validate_registry_cli_on_repo` 改为与 `Registry CI` 的 PR 语义一致（`--signature-advisory`）：
+  此前任何改动索引的 PR 都会先在「单测」步骤红灯（签名只能在合并后重签，`--signature-advisory` 轮不到生效）。
+  签名强制仍由 main 推送与 `Publish Official` 的 `--require-signature` 负责；新增 R4 拒绝路径用例
+  （`test_check_signature_require_mode_rejects_stale_signature`）。
+
 ## [1.0.0] - 2027-01-01
 
 ### 新增

@@ -1,7 +1,7 @@
 {
   "schema": "anur-registry-v1",
   "registryVersion": "1.0.0",
-  "generatedAt": "2026-12-19T00:00:00Z",
+  "generatedAt": "2027-01-02T00:00:00Z",
   "modules": [
     {
       "id": "abyss.sample.battery",
@@ -33,6 +33,92 @@
       "publishedAt": "2026-12-19"
     },
     {
+      "id": "abyss.sample.batteryspoof",
+      "name": "电量伪装",
+      "version": "1.0.0",
+      "kind": "toy",
+      "category": "battery",
+      "summary": "用 dumpsys battery 伪装成电量耗尽 / 低电量 / 拔电 / 充满 / 充电中，10 分钟自动恢复",
+      "description": "ANUR-1 官方模块：声明 device.battery（L1，自动回滚）与 device.status（L0）。卡片先读真实电量，再按选定形态写入伪装状态；宿主登记回滚票，10 分钟后 dumpsys battery reset 恢复。没有 Shizuku / Root 时走演示分支。随 APK 内置，从仓库安装不需要下载。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "device.status",
+        "device.battery"
+      ],
+      "risk": "L1",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/battery-spoof",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.batteryspoof-v1.0.0/abyss.sample.batteryspoof-1.0.0.anur",
+        "sha256": "d6d6c4f961adcbf809498d6fabe981b916a5232c5b5c198d2a77120b5ca161c5",
+        "sizeBytes": 4954
+      },
+      "publishedAt": "2027-01-02"
+    },
+    {
+      "id": "abyss.sample.keepawake",
+      "name": "临时不息屏",
+      "version": "1.0.0",
+      "kind": "tool",
+      "category": "system",
+      "summary": "把屏幕超时临时改为 10 / 30 / 60 分钟，1 小时后恢复原值",
+      "description": "ANUR-1 官方模块：声明 settings.system.write（L1，自动回滚）写 screen_off_timeout，先读当前值显示在卡片上，再按选定的分钟数写入；宿主登记回滚票，1 小时后恢复原值。没有 Shizuku / Root 时走演示分支。随 APK 内置，从仓库安装不需要下载。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "settings.system.read",
+        "settings.system.write"
+      ],
+      "risk": "L1",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/keepawake",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.keepawake-v1.0.0/abyss.sample.keepawake-1.0.0.anur",
+        "sha256": "6dd80d4e9786b4fb795a8da3f7f8bffc833ef3dd66004a69b555859108604951",
+        "sizeBytes": 5150
+      },
+      "publishedAt": "2027-01-02"
+    },
+    {
+      "id": "abyss.sample.netcheck",
+      "name": "连通性检测",
+      "version": "1.0.0",
+      "kind": "tool",
+      "category": "network",
+      "summary": "对 GitHub、百度、Google 204 各发一次 HTTPS GET，显示是否可达与耗时",
+      "description": "ANUR-1 官方模块：只声明 net.fetch（L0）。每个按钮只测一个站点（单次动作 3 秒上限），只发 HTTPS GET、不携带任何设备信息；失败时给出人话原因（HTTP 状态码 / 超时）。免权限即可用。随 APK 内置，从仓库安装不需要下载。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "net.fetch"
+      ],
+      "risk": "L0",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/netcheck",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.netcheck-v1.0.0/abyss.sample.netcheck-1.0.0.anur",
+        "sha256": "e0285b44c4c37987ac45f2eed317b058a1b551a2bc2e8e2ad53d5de88ea69fe9",
+        "sizeBytes": 5897
+      },
+      "publishedAt": "2027-01-02"
+    },
+    {
       "id": "abyss.sample.perfmode",
       "name": "一键提速",
       "version": "1.2.0",
@@ -60,6 +146,34 @@
         "sizeBytes": 5321
       },
       "publishedAt": "2026-12-19"
+    },
+    {
+      "id": "abyss.sample.volume",
+      "name": "音量预设",
+      "version": "1.0.0",
+      "kind": "tool",
+      "category": "media",
+      "summary": "会议 / 外出 / 夜间三组预设，铃声、媒体、闹钟一次写好，30 分钟自动恢复",
+      "description": "ANUR-1 官方模块：声明 media.volume（L1，自动回滚），卡片带预设下拉与「套用预设」按钮。没有 Shizuku / Root 或系统低于 Android 9 时脚本读到降级标记改走演示分支，一路音量都不写。随 APK 内置，从仓库安装不需要下载。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "media.volume"
+      ],
+      "risk": "L1",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/volume",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.volume-v1.0.0/abyss.sample.volume-1.0.0.anur",
+        "sha256": "0fe764c8f28a298b0b6fd934dbe64341f21eb49c8ae3e296b594954e307444ec",
+        "sizeBytes": 5209
+      },
+      "publishedAt": "2027-01-02"
     }
   ]
 }

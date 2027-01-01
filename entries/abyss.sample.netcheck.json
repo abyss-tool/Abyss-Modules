@@ -1,0 +1,16 @@
+{
+  "id": "abyss.sample.netcheck",
+  "name": "连通性检测",
+  "version": "1.0.0",
+  "kind": "tool",
+  "category": "network",
+  "summary": "对 GitHub、百度、Google 204 各发一次 HTTPS GET，显示是否可达与耗时",
+  "description": "ANUR-1 官方模块：只声明 net.fetch（L0）。每个按钮只测一个站点（单次动作 3 秒上限），只发 HTTPS GET、不携带任何设备信息；失败时给出人话原因（HTTP 状态码 / 超时）。免权限即可用。随 APK 内置，从仓库安装不需要下载。",
+  "author": { "name": "Abyss 示例", "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc=" },
+  "capabilities": ["ui.toast", "net.fetch"],
+  "minApp": "0.12.80",
+  "official": true,
+  "builtin": true,
+  "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/netcheck",
+  "publishedAt": "2027-01-02"
+}
