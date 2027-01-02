@@ -53,9 +53,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          EXTRA=""
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            EXTRA="--signature-advisory"
+          # 签名严格模式只在 main 的推送上（合并后必须重签）；PR 与手动触发都是合并前校验，用 advisory
+          EXTRA="--signature-advisory"
+          if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            EXTRA="--require-signature"
           fi
           python3 tools/validate_registry.py \
             --schema --cross-check --verify-packages \
