@@ -120,7 +120,7 @@ git tag v0.1.0 && git push origin v0.1.0
 **A. Issue 表单（推荐，不需要任何令牌）**
 打开 [投稿表单](https://github.com/abyss-tool/Abyss-Modules/issues/new?template=module-submit.yml)，按提示填写
 （id、版本、Release 地址、SHA-256、字节数、能力……）。机器人会下载你的包做全部校验（哈希 / 签名 / 清单一致性 / 能力表），
-通过则把登记分支推到模块仓库并开 PR（仓库未开放「Actions 开 PR」权限时，会在 Issue 里给出对比链接，由维护者点一下开 PR），维护者审核合并；不通过则在 Issue 里告诉你原因，编辑 Issue 即可重新校验。
+通过则机器人自动开一个登记 PR（链接评论在 Issue 里），维护者审核合并；不通过则在 Issue 里告诉你原因，编辑 Issue 即可重新校验。
 
 **B. 直接提 PR**
 按 [提交指南](ADDING_MODULES.md) 手写 `entries/<id>.json` 并运行 `python3 tools/build_registry.py`。
