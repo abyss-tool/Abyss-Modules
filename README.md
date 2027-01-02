@@ -25,9 +25,9 @@
 | [应用版本速查](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/app-info) | `abyss.sample.appinfo` | 1.0.0 | system | L0 只读 | 官方 · 内置 |
 | [电量播报](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/battery-report) | `abyss.sample.battery` | 1.2.0 | battery | L0 只读 | 官方 · 内置 |
 | [电量伪装](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/battery-spoof) | `abyss.sample.batteryspoof` | 1.0.0 | battery | L1 可回滚写入 | 官方 · 内置 |
-| [开发者状态速查](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/dev-state) | `abyss.sample.devstate` | 1.0.0 | dev | L0 只读 | 官方 · 内置 |
-| [猜数字](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/guess-number) | `abyss.sample.guess` | 1.0.0 | game | L0 只读 | 官方 · 内置 |
-| [提示音与震动试听](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/hint-tone) | `abyss.sample.hinttone` | 1.0.0 | toy | L0 只读 | 官方 · 内置 |
+| [开发者状态速查](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/dev-state) | `abyss.sample.devstate` | 1.0.1 | dev | L0 只读 | 官方 · 内置 |
+| [猜数字](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/guess-number) | `abyss.sample.guess` | 1.0.1 | game | L0 只读 | 官方 · 内置 |
+| [提示音与震动试听](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/hint-tone) | `abyss.sample.hinttone` | 1.0.1 | toy | L0 只读 | 官方 · 内置 |
 | [临时不息屏](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/keepawake) | `abyss.sample.keepawake` | 1.0.0 | system | L1 可回滚写入 | 官方 · 内置 |
 | [连通性检测](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/netcheck) | `abyss.sample.netcheck` | 1.0.0 | network | L0 只读 | 官方 · 内置 |
 | [一键提速](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/perf-mode) | `abyss.sample.perfmode` | 1.2.0 | performance | L1 可回滚写入 | 官方 · 内置 |

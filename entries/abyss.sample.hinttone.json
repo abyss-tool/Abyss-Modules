@@ -1,7 +1,7 @@
 {
   "id": "abyss.sample.hinttone",
   "name": "提示音与震动试听",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "toy",
   "category": "toy",
   "summary": "下拉选提示音、滑时长播放，五种震动强度，还能连播按键音；只播放，不改任何系统状态",
