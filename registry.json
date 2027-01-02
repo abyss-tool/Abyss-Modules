@@ -291,7 +291,7 @@
     {
       "id": "dev.abysstools.hello",
       "name": "你好模块（示例）",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "kind": "tool",
       "category": "system",
       "summary": "从模板仓库生成的示例模块：一个按钮读电量并打招呼，演示完整发布链路",
@@ -309,9 +309,9 @@
       "builtin": false,
       "source": "https://github.com/abyss-tool/anur-module-example",
       "download": {
-        "url": "https://github.com/abyss-tool/anur-module-example/releases/download/v0.1.0/dev.abysstools.hello-0.1.0.anur",
-        "sha256": "b6c9074a40b499aa89de9d411ac77c2f59a2a28e8fef5c7b031c58afa6ba8fd7",
-        "sizeBytes": 3371
+        "url": "https://github.com/abyss-tool/anur-module-example/releases/download/v0.1.1/dev.abysstools.hello-0.1.1.anur",
+        "sha256": "9953af320b6878e92cecb4573b64fcdfb2734dee3c3f1c078f97901f37a7fb20",
+        "sizeBytes": 3372
       },
       "publishedAt": "2027-01-02"
     }
