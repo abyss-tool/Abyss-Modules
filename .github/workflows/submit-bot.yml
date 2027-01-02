@@ -121,22 +121,21 @@ jobs:
             const resultPath = process.env.RUNNER_TEMP + '/result.txt';
             const output = fs.existsSync(resultPath) ? fs.readFileSync(resultPath, 'utf8').trim() : '（校验步骤未产生输出，请查看 Actions 日志）';
             const exit = '${{ steps.validate.outputs.exit }}';
-            const octokit = github.rest;
-            const { data: comments } = await octokit.issues.listComments({ ...context.repo, issue_number: issue.number });
+            const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number: issue.number });
             const marker = '<!-- anur-submit-bot -->';
             const prev = comments.find(c => c.body.includes(marker));
             if (exit === '0') {
               const summary = JSON.parse(process.env.SUMMARY || '{}');
               const body = marker + '\n✅ 校验通过：`' + summary.id + '` v' + summary.version +
                 '\n\n已自动开 PR（分支 `submission/' + summary.id + '-v' + summary.version + '`），等待维护者审核合并。\n\n<details><summary>校验输出</summary>\n\n```\n' + output + '\n```\n</details>';
-              if (prev) await octokit.issues.updateComment({ ...context.repo, comment_id: prev.id, body });
-              else await octokit.issues.createComment({ ...context.repo, issue_number: issue.number, body });
-              await octokit.issues.removeLabel({ ...context.repo, issue_number: issue.number, name: 'submission-invalid' }).catch(() => {});
+              if (prev) await github.rest.issues.updateComment({ ...context.repo, comment_id: prev.id, body });
+              else await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body });
+              await github.rest.issues.removeLabel({ ...context.repo, issue_number: issue.number, name: 'submission-invalid' }).catch(() => {});
             } else {
               const body = marker + '\n❌ 投稿校验未通过，请按下面的提示修改后**编辑 Issue**（会自动重新校验）：\n\n```\n' + output + '\n```';
-              if (prev) await octokit.issues.updateComment({ ...context.repo, comment_id: prev.id, body });
-              else await octokit.issues.createComment({ ...context.repo, issue_number: issue.number, body });
-              await octokit.issues.addLabels({ ...context.repo, issue_number: issue.number, labels: ['submission-invalid'] }).catch(() => {});
+              if (prev) await github.rest.issues.updateComment({ ...context.repo, comment_id: prev.id, body });
+              else await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body });
+              await github.rest.issues.addLabels({ ...context.repo, issue_number: issue.number, labels: ['submission-invalid'] }).catch(() => {});
             }
 
   close-issue:
