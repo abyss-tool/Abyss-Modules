@@ -22,15 +22,21 @@
 <!-- anur-registry:modules-start -->
 | 模块 | id | 版本 | 分类 | 风险 | 来源 |
 | --- | --- | --- | --- | --- | --- |
+| [应用统计](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/app-count) | `abyss.sample.appcount` | 1.0.0 | system | L0 只读 | 官方 · 内置 |
 | [应用版本速查](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/app-info) | `abyss.sample.appinfo` | 1.0.0 | system | L0 只读 | 官方 · 内置 |
 | [电量播报](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/battery-report) | `abyss.sample.battery` | 1.2.0 | battery | L0 只读 | 官方 · 内置 |
 | [电量伪装](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/battery-spoof) | `abyss.sample.batteryspoof` | 1.0.0 | battery | L1 可回滚写入 | 官方 · 内置 |
+| [显示密度](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/density) | `abyss.sample.density` | 1.0.0 | system | L1 可回滚写入 | 官方 · 内置 |
 | [开发者状态速查](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/dev-state) | `abyss.sample.devstate` | 1.0.1 | dev | L0 只读 | 官方 · 内置 |
 | [猜数字](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/guess-number) | `abyss.sample.guess` | 1.0.1 | game | L0 只读 | 官方 · 内置 |
 | [提示音与震动试听](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/hint-tone) | `abyss.sample.hinttone` | 1.0.1 | toy | L0 只读 | 官方 · 内置 |
 | [临时不息屏](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/keepawake) | `abyss.sample.keepawake` | 1.0.0 | system | L1 可回滚写入 | 官方 · 内置 |
 | [连通性检测](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/netcheck) | `abyss.sample.netcheck` | 1.0.0 | network | L0 只读 | 官方 · 内置 |
+| [公网 IP 查询](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/net-ip) | `abyss.sample.netip` | 1.0.0 | network | L0 只读 | 官方 · 内置 |
+| [通知测试](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/notify-test) | `abyss.sample.notifytest` | 1.0.0 | dev | L0 只读 | 官方 · 内置 |
 | [一键提速](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/perf-mode) | `abyss.sample.perfmode` | 1.2.0 | performance | L1 可回滚写入 | 官方 · 内置 |
+| [久坐提醒](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/sedentary) | `abyss.sample.sedentary` | 1.0.0 | automation | L0 只读 | 官方 · 内置 |
+| [充电常亮](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/stay-on) | `abyss.sample.stayon` | 1.0.0 | battery | L1 可回滚写入 | 官方 · 内置 |
 | [音量预设](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/volume) | `abyss.sample.volume` | 1.0.0 | media | L1 可回滚写入 | 官方 · 内置 |
 | [你好模块（示例）](https://github.com/abyss-tool/anur-module-example) | `dev.abysstools.hello` | 0.1.1 | system | L0 只读 | 社区 |
 <!-- anur-registry:modules-end -->

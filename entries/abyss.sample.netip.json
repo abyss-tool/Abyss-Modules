@@ -1,0 +1,22 @@
+{
+  "id": "abyss.sample.netip",
+  "name": "公网 IP 查询",
+  "version": "1.0.0",
+  "kind": "tool",
+  "category": "network",
+  "summary": "向 api.ipify.org 与 ifconfig.me 各发一次 HTTPS GET 查询公网 IP，谁先返回用谁；失败给人话",
+  "description": "ANUR-1 官方模块：只声明 L0 的 net.fetch；点按钮才联网，只发送查询本身，不带任何设备信息。随 APK 内置。",
+  "author": {
+    "name": "Abyss 示例",
+    "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+  },
+  "capabilities": [
+    "ui.toast",
+    "net.fetch"
+  ],
+  "minApp": "0.12.80",
+  "official": true,
+  "builtin": true,
+  "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/net-ip",
+  "publishedAt": "2027-01-02"
+}

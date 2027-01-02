@@ -1,0 +1,23 @@
+{
+  "id": "abyss.sample.notifytest",
+  "name": "通知测试",
+  "version": "1.0.0",
+  "kind": "tool",
+  "category": "dev",
+  "summary": "发一条测试通知（可选带一次双击震动），用来确认通知权限与通道正常",
+  "description": "ANUR-1 官方模块：只声明 L0 的 ui.notify 与 ui.haptic，不改动任何设置。随 APK 内置。",
+  "author": {
+    "name": "Abyss 示例",
+    "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+  },
+  "capabilities": [
+    "ui.toast",
+    "ui.notify",
+    "ui.haptic"
+  ],
+  "minApp": "0.12.80",
+  "official": true,
+  "builtin": true,
+  "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/notify-test",
+  "publishedAt": "2027-01-02"
+}
