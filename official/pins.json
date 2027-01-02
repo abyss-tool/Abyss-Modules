@@ -2,7 +2,7 @@
   "schema": "anur-builtin-pins-v1",
   "source": {
     "repo": "abyss-tool/Abyss-Tools",
-    "ref": "d614705764c309d2af847c27432cc76caf254567"
+    "ref": "487e50173a4db59b9b66e995e193ac2d7a4f2ff3"
   },
   "pins": {
     "abyss.sample.appinfo": {
@@ -25,21 +25,21 @@
     },
     "abyss.sample.devstate": {
       "asset": "dev-state.anur",
-      "sha256": "b9adeff0d7dd637d3ce250eb060665e88e628834d37925e353ee34bd6a94a7ad",
-      "version": "1.0.0",
+      "sha256": "eb47c1b7b1b84315acbc3fc215ff7ef21cec3c03f8a89ffc68ca185ca7037946",
+      "version": "1.0.1",
       "sizeBytes": 3990
     },
     "abyss.sample.guess": {
       "asset": "guess-number.anur",
-      "sha256": "2ac8a5cf64b0ccd19208d3f17a7057f586abd7c2f4877f06515b9f1e51e92e72",
-      "version": "1.0.0",
-      "sizeBytes": 3799
+      "sha256": "4ab473a57e90258f877c53851dea04db66062858217f5668d62bf238d19091c5",
+      "version": "1.0.1",
+      "sizeBytes": 3798
     },
     "abyss.sample.hinttone": {
       "asset": "hint-tone.anur",
-      "sha256": "668d250b621f60a93b1ec20714ec522387c4f292fe8608a8c3bdbc991b97a221",
-      "version": "1.0.0",
-      "sizeBytes": 4474
+      "sha256": "92003a7781bf61bbd4db2f056c7600a406ac482e5a287509d336a45ee8a78bcf",
+      "version": "1.0.1",
+      "sizeBytes": 4534
     },
     "abyss.sample.keepawake": {
       "asset": "keepawake.anur",

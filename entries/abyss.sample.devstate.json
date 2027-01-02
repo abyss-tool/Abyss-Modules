@@ -1,7 +1,7 @@
 {
   "id": "abyss.sample.devstate",
   "name": "开发者状态速查",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "tool",
   "category": "dev",
   "summary": "只读 USB 调试、无线调试、开发者选项、充电常亮、省电模式、位置信息与开机次数，分两个按钮各查一组",

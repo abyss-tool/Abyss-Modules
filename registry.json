@@ -92,7 +92,7 @@
     {
       "id": "abyss.sample.devstate",
       "name": "开发者状态速查",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "kind": "tool",
       "category": "dev",
       "summary": "只读 USB 调试、无线调试、开发者选项、充电常亮、省电模式、位置信息与开机次数，分两个按钮各查一组",
@@ -112,8 +112,8 @@
       "builtin": true,
       "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/dev-state",
       "download": {
-        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.devstate-v1.0.0/abyss.sample.devstate-1.0.0.anur",
-        "sha256": "b9adeff0d7dd637d3ce250eb060665e88e628834d37925e353ee34bd6a94a7ad",
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.devstate-v1.0.1/abyss.sample.devstate-1.0.1.anur",
+        "sha256": "eb47c1b7b1b84315acbc3fc215ff7ef21cec3c03f8a89ffc68ca185ca7037946",
         "sizeBytes": 3990
       },
       "publishedAt": "2027-01-02"
@@ -121,7 +121,7 @@
     {
       "id": "abyss.sample.guess",
       "name": "猜数字",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "kind": "game",
       "category": "game",
       "summary": "你想一个 1~100 的整数，模块用二分法来猜，最多 7 次；进度存在模块自己的键值存储里",
@@ -139,16 +139,16 @@
       "builtin": true,
       "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/guess-number",
       "download": {
-        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.guess-v1.0.0/abyss.sample.guess-1.0.0.anur",
-        "sha256": "2ac8a5cf64b0ccd19208d3f17a7057f586abd7c2f4877f06515b9f1e51e92e72",
-        "sizeBytes": 3799
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.guess-v1.0.1/abyss.sample.guess-1.0.1.anur",
+        "sha256": "4ab473a57e90258f877c53851dea04db66062858217f5668d62bf238d19091c5",
+        "sizeBytes": 3798
       },
       "publishedAt": "2027-01-02"
     },
     {
       "id": "abyss.sample.hinttone",
       "name": "提示音与震动试听",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "kind": "toy",
       "category": "toy",
       "summary": "下拉选提示音、滑时长播放，五种震动强度，还能连播按键音；只播放，不改任何系统状态",
@@ -168,9 +168,9 @@
       "builtin": true,
       "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/hint-tone",
       "download": {
-        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.hinttone-v1.0.0/abyss.sample.hinttone-1.0.0.anur",
-        "sha256": "668d250b621f60a93b1ec20714ec522387c4f292fe8608a8c3bdbc991b97a221",
-        "sizeBytes": 4474
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.hinttone-v1.0.1/abyss.sample.hinttone-1.0.1.anur",
+        "sha256": "92003a7781bf61bbd4db2f056c7600a406ac482e5a287509d336a45ee8a78bcf",
+        "sizeBytes": 4534
       },
       "publishedAt": "2027-01-02"
     },
