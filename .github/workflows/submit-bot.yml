@@ -1,10 +1,15 @@
 name: Submit Bot
 # Issue 投稿机器人（无服务器）：作者按「投稿模块」表单开 Issue → 本工作流下载 Release 资产做全量校验
-# → 通过则以 GITHUB_TOKEN 在本仓开分支 + PR（entries/<id>.json 与派生产物），等待人工审核合并。
+# → 通过则以 GITHUB_TOKEN 把 entries/<id>.json 与派生产物推到分支 submission/<id>-v<version>，并尝试开 PR。
+#
+# 两种模式（都可用，区别只在维护者要不要多点一下）：
+#   - 仓库 Settings → Actions → General → Workflow permissions 勾选了
+#     「Allow GitHub Actions to create and approve pull requests」→ 机器人直接开 PR；
+#   - 没勾选 → 机器人照样推分支，并在 Issue 评论里给出「一键开 PR」的对比链接。
 #
 # 边界（如实）：
-#   - 用 GITHUB_TOKEN 开出的 PR 不会再触发 Registry CI（GitHub 防递归）；校验在本工作流里已经跑过一遍，
-#     结果写进 PR 正文；维护者需要时可对 PR 分支手动 workflow_dispatch Registry CI。
+#   - 用 GITHUB_TOKEN 推的分支不会再触发 Registry CI（GitHub 防递归）；校验在本工作流里已经跑过一遍，
+#     结果写进 PR 正文 / Issue 评论；维护者开 PR 时 Registry CI 会正常触发。
 #   - 机器人只做「机械校验」，不做审核：合并由维护者决定（政策 policy/README.md §3）。
 #   - PR 合并后由 close-issue 作业把投稿 Issue 关闭并留言。
 on:
@@ -97,23 +102,63 @@ jobs:
               ' 合并后索引会重签。用 GITHUB_TOKEN 开出的 PR 不会自动触发 Registry CI，需要时请对本分支手动运行。'
             ].join('\n');
             fs.writeFileSync(process.env.RUNNER_TEMP + '/pr-body.md', body);
-      - name: Create / update PR
+      - name: Commit the validated entry to submission/<id>-v<version> and push
         if: steps.validate.outputs.exit == '0'
-        uses: peter-evans/create-pull-request@v6
+        env:
+          BRANCH: submission/${{ fromJSON(steps.validate.outputs.summary).id }}-v${{ fromJSON(steps.validate.outputs.summary).version }}
+          NAME: ${{ fromJSON(steps.validate.outputs.summary).name }} ${{ fromJSON(steps.validate.outputs.summary).version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "feat(registry): [bot] 登记 $NAME"
+          fi
+          git push origin "$BRANCH" --force
+
+      - name: Open or update PR (falls back to a compare link when Actions may not open PRs)
+        id: pr
+        if: steps.validate.outputs.exit == '0'
+        uses: actions/github-script@v7
+        env:
+          PR_BODY_FILE: ${{ runner.temp }}/pr-body.md
+          BRANCH: submission/${{ fromJSON(steps.validate.outputs.summary).id }}-v${{ fromJSON(steps.validate.outputs.summary).version }}
+          TITLE: "feat(registry): [bot] 登记 ${{ fromJSON(steps.validate.outputs.summary).name }} ${{ fromJSON(steps.validate.outputs.summary).version }}"
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: submission/${{ fromJSON(steps.validate.outputs.summary).id }}-v${{ fromJSON(steps.validate.outputs.summary).version }}
-          delete-branch: true
-          commit-message: "feat(registry): [bot] 登记 ${{ fromJSON(steps.validate.outputs.summary).name }} ${{ fromJSON(steps.validate.outputs.summary).version }}"
-          title: "feat(registry): [bot] 登记 ${{ fromJSON(steps.validate.outputs.summary).name }} ${{ fromJSON(steps.validate.outputs.summary).version }}"
-          body-path: ${{ runner.temp }}/pr-body.md
-          labels: |
-            module-submission
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync(process.env.PR_BODY_FILE, 'utf8');
+            const branch = process.env.BRANCH;
+            const head = context.repo.owner + ':' + branch;
+            const { data: existing } = await github.rest.pulls.list({ ...context.repo, head, base: 'main', state: 'open' });
+            if (existing.length > 0) {
+              const { data: updated } = await github.rest.pulls.update({ ...context.repo, pull_number: existing[0].number, body });
+              core.setOutput('mode', 'pr');
+              core.setOutput('url', updated.html_url);
+              return;
+            }
+            try {
+              const { data: created } = await github.rest.pulls.create({
+                ...context.repo, head, base: 'main', title: process.env.TITLE, body, labels: ['module-submission'],
+              });
+              core.setOutput('mode', 'pr');
+              core.setOutput('url', created.html_url);
+            } catch (e) {
+              core.warning('机器人无法自动开 PR（' + e.message + '）—— 改为在 Issue 里给出对比链接。' +
+                '要启用自动开 PR：仓库 Settings → Actions → General → 勾选 Allow GitHub Actions to create and approve pull requests');
+              core.setOutput('mode', 'compare');
+              core.setOutput('url', 'https://github.com/' + context.repo.owner + '/' + context.repo.repo + '/compare/main...' + branch + '?expand=1');
+            }
+
       - name: Comment result on the issue
         if: always()
         uses: actions/github-script@v7
         env:
           SUMMARY: ${{ steps.validate.outputs.summary }}
+          MODE: ${{ steps.pr.outputs.mode }}
+          URL: ${{ steps.pr.outputs.url }}
+          BRANCH: submission/${{ fromJSON(steps.validate.outputs.summary).id }}-v${{ fromJSON(steps.validate.outputs.summary).version }}
         with:
           script: |
             const fs = require('fs');
@@ -124,15 +169,20 @@ jobs:
             const { data: comments } = await github.rest.issues.listComments({ ...context.repo, issue_number: issue.number });
             const marker = '<!-- anur-submit-bot -->';
             const prev = comments.find(c => c.body.includes(marker));
+            let body;
             if (exit === '0') {
               const summary = JSON.parse(process.env.SUMMARY || '{}');
-              const body = marker + '\n✅ 校验通过：`' + summary.id + '` v' + summary.version +
-                '\n\n已自动开 PR（分支 `submission/' + summary.id + '-v' + summary.version + '`），等待维护者审核合并。\n\n<details><summary>校验输出</summary>\n\n```\n' + output + '\n```\n</details>';
+              const next = process.env.MODE === 'pr'
+                ? '已自动开 PR：' + process.env.URL + '\n\n等待维护者审核合并。'
+                : '条目已推送到分支 `' + process.env.BRANCH + '`。维护者点这里一键开 PR：\n' + process.env.URL +
+                  '\n\n> 这个链接只在有本仓写权限的维护者登录后可用；普通作者等维护者处理即可。';
+              body = marker + '\n✅ 校验通过：`' + summary.id + '` v' + summary.version + '\n\n' + next +
+                '\n\n<details><summary>校验输出</summary>\n\n```\n' + output + '\n```\n</details>';
               if (prev) await github.rest.issues.updateComment({ ...context.repo, comment_id: prev.id, body });
               else await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body });
               await github.rest.issues.removeLabel({ ...context.repo, issue_number: issue.number, name: 'submission-invalid' }).catch(() => {});
             } else {
-              const body = marker + '\n❌ 投稿校验未通过，请按下面的提示修改后**编辑 Issue**（会自动重新校验）：\n\n```\n' + output + '\n```';
+              body = marker + '\n❌ 投稿校验未通过，请按下面的提示修改后**编辑 Issue**（会自动重新校验）：\n\n```\n' + output + '\n```';
               if (prev) await github.rest.issues.updateComment({ ...context.repo, comment_id: prev.id, body });
               else await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body });
               await github.rest.issues.addLabels({ ...context.repo, issue_number: issue.number, labels: ['submission-invalid'] }).catch(() => {});
@@ -143,17 +193,31 @@ jobs:
     if: github.event_name == 'pull_request' && github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'submission/')
     runs-on: ubuntu-latest
     permissions:
+      contents: write
       issues: write
       pull-requests: read
     steps:
-      - name: Close the linked submission issue
+      - name: Close the linked submission issue and delete the branch
         uses: actions/github-script@v7
         with:
           script: |
             const pr = context.payload.pull_request;
-            const m = pr.body.match(/投稿 Issue：#(\d+)/);
-            if (!m) { core.info('PR 正文没有投稿 Issue 引用，跳过'); return; }
-            const n = Number(m[1]);
+            // 1) 机器人开的 PR：正文里有「投稿 Issue：#N」
+            let n = null;
+            const m = (pr.body || '').match(/投稿 Issue：#(\d+)/);
+            if (m) n = Number(m[1]);
+            // 2) 维护者通过对比链接开的 PR 正文可能为空：按分支名 submission/<id>-v<version> 反查仍开着的投稿 Issue
+            if (!n) {
+              const rest = pr.head.ref.replace(/^submission\//, '');
+              const cut = rest.indexOf('-');
+              const id = rest.slice(0, cut), version = rest.slice(cut + 2);
+              const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'module-submission', per_page: 100 });
+              const pick = (text, label) => { const mm = text.match(new RegExp('### ' + label + '\\s*\\n+([^\\n]+)')); return mm ? mm[1].trim() : ''; };
+              const hit = open.find(i => pick(i.body || '', '模块 id') === id && pick(i.body || '', '版本') === version);
+              if (hit) n = hit.number;
+            }
+            if (!n) { core.info('没有找到对应的投稿 Issue，跳过'); return; }
             await github.rest.issues.createComment({ ...context.repo, issue_number: n,
               body: `🎉 已合并（PR #${pr.number}），模块已进入注册表；索引重签后几分钟内出现在「模块仓库」里。` });
             await github.rest.issues.update({ ...context.repo, issue_number: n, state: 'closed' });
+            await github.rest.git.deleteRef({ ...context.repo, ref: 'heads/' + pr.head.ref }).catch(e => core.info('分支未删除：' + e.message));

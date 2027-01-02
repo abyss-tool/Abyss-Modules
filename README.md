@@ -58,7 +58,7 @@ registry.json ──(Ed25519 minisig · registry.json.minisig)──▶ App 先�
 | ① 从模板开始 | [abyss-tool/anur-module-template](https://github.com/abyss-tool/anur-module-template) —— 点 **Use this template** 即得可运行的最小模块 + 发布工作流 |
 | ② 看教程 | [docs/WRITE_A_MODULE.md](docs/WRITE_A_MODULE.md)（5 分钟）· 宿主 API 与能力表：[docs/HOST_API.md](docs/HOST_API.md) |
 | ③ 发布 | 在你的仓库打标签 `v1.0.0`，模板里的工作流会打包、签名、创建 Release（Secret `ANUR_AUTHOR_SEED`） |
-| ④ 投稿 | 打开 [投稿 Issue 表单](https://github.com/abyss-tool/Abyss-Modules/issues/new?template=module-submit.yml) 填写 —— 机器人下载你的包做哈希 / 签名 / 清单 ↔ 条目 / 能力表校验，通过即自动开 PR；或按 [docs/ADDING_MODULES.md](docs/ADDING_MODULES.md) 手写条目直接提 PR |
+| ④ 投稿 | 打开 [投稿 Issue 表单](https://github.com/abyss-tool/Abyss-Modules/issues/new?template=module-submit.yml) 填写 —— 机器人下载你的包做哈希 / 签名 / 清单 ↔ 条目 / 能力表校验，通过即推送登记分支并（仓库允许时）自动开 PR，否则在 Issue 里给出对比链接；或按 [docs/ADDING_MODULES.md](docs/ADDING_MODULES.md) 手写条目直接提 PR |
 | ⑤ 审核 | 维护者按 [发布政策](policy/README.md) 审核合并；索引重签后几分钟内出现在 App「模块仓库」里 |
 
 规则要点：`capabilities` 是唯一权限来源（只能是能力表里的 24 个标签）；`abyss.*` 前缀保留给官方模块；
