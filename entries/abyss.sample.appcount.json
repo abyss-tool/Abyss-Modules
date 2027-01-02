@@ -1,0 +1,22 @@
+{
+  "id": "abyss.sample.appcount",
+  "name": "应用统计",
+  "version": "1.0.0",
+  "kind": "tool",
+  "category": "system",
+  "summary": "统计第三方 / 系统 / 全部应用的个数并列出前几个第三方应用，只读",
+  "description": "ANUR-1 官方模块：只声明 L0 的 pkg.list，打开即统计，不改动任何应用。随 APK 内置。",
+  "author": {
+    "name": "Abyss 示例",
+    "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+  },
+  "capabilities": [
+    "ui.toast",
+    "pkg.list"
+  ],
+  "minApp": "0.12.80",
+  "official": true,
+  "builtin": true,
+  "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/app-count",
+  "publishedAt": "2027-01-02"
+}

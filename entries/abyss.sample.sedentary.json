@@ -1,0 +1,23 @@
+{
+  "id": "abyss.sample.sedentary",
+  "name": "久坐提醒",
+  "version": "1.0.0",
+  "kind": "tool",
+  "category": "automation",
+  "summary": "每 60 分钟后台提醒一次起来活动一下（后台触发只放行 L0）",
+  "description": "ANUR-1 官方模块：带 interval:60m 触发器，全部能力为 L0（后台运行只放行 L0）。间隔由宿主调度，实际频率不低于 15 分钟。随 APK 内置。",
+  "author": {
+    "name": "Abyss 示例",
+    "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+  },
+  "capabilities": [
+    "ui.toast",
+    "ui.notify",
+    "ui.haptic"
+  ],
+  "minApp": "0.12.80",
+  "official": true,
+  "builtin": true,
+  "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/sedentary",
+  "publishedAt": "2027-01-02"
+}

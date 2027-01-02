@@ -1,0 +1,22 @@
+{
+  "id": "abyss.sample.density",
+  "name": "显示密度",
+  "version": "1.0.0",
+  "kind": "tool",
+  "category": "system",
+  "summary": "四档 DPI（560 / 480 / 400 / 320）一键切换，30 分钟后恢复设备默认密度",
+  "description": "ANUR-1 官方模块：声明 display.density（L1，自动回滚 30 分钟，恢复走 wm density reset）。改密度会让界面短暂重排；没有 Shizuku / Root 时按 fallback 以演示模式打开。随 APK 内置。",
+  "author": {
+    "name": "Abyss 示例",
+    "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+  },
+  "capabilities": [
+    "ui.toast",
+    "display.density"
+  ],
+  "minApp": "0.12.80",
+  "official": true,
+  "builtin": true,
+  "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/density",
+  "publishedAt": "2027-01-02"
+}

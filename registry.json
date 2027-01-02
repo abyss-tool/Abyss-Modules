@@ -4,6 +4,34 @@
   "generatedAt": "2027-01-02T00:00:00Z",
   "modules": [
     {
+      "id": "abyss.sample.appcount",
+      "name": "应用统计",
+      "version": "1.0.0",
+      "kind": "tool",
+      "category": "system",
+      "summary": "统计第三方 / 系统 / 全部应用的个数并列出前几个第三方应用，只读",
+      "description": "ANUR-1 官方模块：只声明 L0 的 pkg.list，打开即统计，不改动任何应用。随 APK 内置。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "pkg.list"
+      ],
+      "risk": "L0",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/app-count",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.appcount-v1.0.0/abyss.sample.appcount-1.0.0.anur",
+        "sha256": "1528dddb999a8d02dd2fd2b289303b67e73b18a4b7af8eb136fc592dc80cff2e",
+        "sizeBytes": 3902
+      },
+      "publishedAt": "2027-01-02"
+    },
+    {
       "id": "abyss.sample.appinfo",
       "name": "应用版本速查",
       "version": "1.0.0",
@@ -86,6 +114,34 @@
         "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.batteryspoof-v1.0.0/abyss.sample.batteryspoof-1.0.0.anur",
         "sha256": "d6d6c4f961adcbf809498d6fabe981b916a5232c5b5c198d2a77120b5ca161c5",
         "sizeBytes": 4954
+      },
+      "publishedAt": "2027-01-02"
+    },
+    {
+      "id": "abyss.sample.density",
+      "name": "显示密度",
+      "version": "1.0.0",
+      "kind": "tool",
+      "category": "system",
+      "summary": "四档 DPI（560 / 480 / 400 / 320）一键切换，30 分钟后恢复设备默认密度",
+      "description": "ANUR-1 官方模块：声明 display.density（L1，自动回滚 30 分钟，恢复走 wm density reset）。改密度会让界面短暂重排；没有 Shizuku / Root 时按 fallback 以演示模式打开。随 APK 内置。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "display.density"
+      ],
+      "risk": "L1",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/density",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.density-v1.0.0/abyss.sample.density-1.0.0.anur",
+        "sha256": "33a3155fa6593b2acc5cb5a833bfb326af50c453d347359e2fa486b73d521416",
+        "sizeBytes": 4050
       },
       "publishedAt": "2027-01-02"
     },
@@ -232,6 +288,63 @@
       "publishedAt": "2027-01-02"
     },
     {
+      "id": "abyss.sample.netip",
+      "name": "公网 IP 查询",
+      "version": "1.0.0",
+      "kind": "tool",
+      "category": "network",
+      "summary": "向 api.ipify.org 与 ifconfig.me 各发一次 HTTPS GET 查询公网 IP，谁先返回用谁；失败给人话",
+      "description": "ANUR-1 官方模块：只声明 L0 的 net.fetch；点按钮才联网，只发送查询本身，不带任何设备信息。随 APK 内置。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "net.fetch"
+      ],
+      "risk": "L0",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/net-ip",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.netip-v1.0.0/abyss.sample.netip-1.0.0.anur",
+        "sha256": "1fda87a8ef214238e31a5ea0d87f46c59ff2c45a72128b4c18a1afaf42ab4d5a",
+        "sizeBytes": 4185
+      },
+      "publishedAt": "2027-01-02"
+    },
+    {
+      "id": "abyss.sample.notifytest",
+      "name": "通知测试",
+      "version": "1.0.0",
+      "kind": "tool",
+      "category": "dev",
+      "summary": "发一条测试通知（可选带一次双击震动），用来确认通知权限与通道正常",
+      "description": "ANUR-1 官方模块：只声明 L0 的 ui.notify 与 ui.haptic，不改动任何设置。随 APK 内置。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "ui.notify",
+        "ui.haptic"
+      ],
+      "risk": "L0",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/notify-test",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.notifytest-v1.0.0/abyss.sample.notifytest-1.0.0.anur",
+        "sha256": "3e5fe609486eb2db679f7930fd1da8e21a5247a11cd791c15985134e4b6a107e",
+        "sizeBytes": 4028
+      },
+      "publishedAt": "2027-01-02"
+    },
+    {
       "id": "abyss.sample.perfmode",
       "name": "一键提速",
       "version": "1.2.0",
@@ -259,6 +372,64 @@
         "sizeBytes": 5321
       },
       "publishedAt": "2026-12-19"
+    },
+    {
+      "id": "abyss.sample.sedentary",
+      "name": "久坐提醒",
+      "version": "1.0.0",
+      "kind": "tool",
+      "category": "automation",
+      "summary": "每 60 分钟后台提醒一次起来活动一下（后台触发只放行 L0）",
+      "description": "ANUR-1 官方模块：带 interval:60m 触发器，全部能力为 L0（后台运行只放行 L0）。间隔由宿主调度，实际频率不低于 15 分钟。随 APK 内置。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "ui.notify",
+        "ui.haptic"
+      ],
+      "risk": "L0",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/sedentary",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.sedentary-v1.0.0/abyss.sample.sedentary-1.0.0.anur",
+        "sha256": "52b0e93ce5273c89c717cd8ab764386d4868df293746b21bf6eda0f64a718703",
+        "sizeBytes": 3749
+      },
+      "publishedAt": "2027-01-02"
+    },
+    {
+      "id": "abyss.sample.stayon",
+      "name": "充电常亮",
+      "version": "1.0.0",
+      "kind": "tool",
+      "category": "battery",
+      "summary": "把充电时屏幕常亮写成交流电 / USB / 任何电源，写后回读确认，1 小时后恢复原值",
+      "description": "ANUR-1 官方模块：声明 settings.global.write（L1，自动回滚 1 小时）。只改 stay_on_while_plugged_in 一项，写完立即回读显示当前值；没有 Shizuku / Root 时按 fallback 以演示模式打开。随 APK 内置。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "settings.global.read",
+        "settings.global.write"
+      ],
+      "risk": "L1",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/stay-on",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.stayon-v1.0.0/abyss.sample.stayon-1.0.0.anur",
+        "sha256": "cc343082539cf41be8dfeb5ae473839cab719fd307404e2f1c2648b5db87dd88",
+        "sizeBytes": 4433
+      },
+      "publishedAt": "2027-01-02"
     },
     {
       "id": "abyss.sample.volume",

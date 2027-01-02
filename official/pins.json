@@ -2,9 +2,15 @@
   "schema": "anur-builtin-pins-v1",
   "source": {
     "repo": "abyss-tool/Abyss-Tools",
-    "ref": "487e50173a4db59b9b66e995e193ac2d7a4f2ff3"
+    "ref": "bf98d1a934369187baf366db7ef6203809b2435e"
   },
   "pins": {
+    "abyss.sample.appcount": {
+      "asset": "app-count.anur",
+      "sha256": "1528dddb999a8d02dd2fd2b289303b67e73b18a4b7af8eb136fc592dc80cff2e",
+      "version": "1.0.0",
+      "sizeBytes": 3902
+    },
     "abyss.sample.appinfo": {
       "asset": "app-info.anur",
       "sha256": "ec0862c4a1e64fdb532348d84807eedd2f1b50b01916fa6fd270e5f290cdd86f",
@@ -22,6 +28,12 @@
       "sha256": "d6d6c4f961adcbf809498d6fabe981b916a5232c5b5c198d2a77120b5ca161c5",
       "version": "1.0.0",
       "sizeBytes": 4954
+    },
+    "abyss.sample.density": {
+      "asset": "density.anur",
+      "sha256": "33a3155fa6593b2acc5cb5a833bfb326af50c453d347359e2fa486b73d521416",
+      "version": "1.0.0",
+      "sizeBytes": 4050
     },
     "abyss.sample.devstate": {
       "asset": "dev-state.anur",
@@ -53,11 +65,35 @@
       "version": "1.0.0",
       "sizeBytes": 5897
     },
+    "abyss.sample.netip": {
+      "asset": "net-ip.anur",
+      "sha256": "1fda87a8ef214238e31a5ea0d87f46c59ff2c45a72128b4c18a1afaf42ab4d5a",
+      "version": "1.0.0",
+      "sizeBytes": 4185
+    },
+    "abyss.sample.notifytest": {
+      "asset": "notify-test.anur",
+      "sha256": "3e5fe609486eb2db679f7930fd1da8e21a5247a11cd791c15985134e4b6a107e",
+      "version": "1.0.0",
+      "sizeBytes": 4028
+    },
     "abyss.sample.perfmode": {
       "asset": "perf-mode.anur",
       "sha256": "9d77f90fa15576be5e56a1fc72de0ddeed35b6685d6d78f21b0d048d294933b4",
       "version": "1.2.0",
       "sizeBytes": 5321
+    },
+    "abyss.sample.sedentary": {
+      "asset": "sedentary.anur",
+      "sha256": "52b0e93ce5273c89c717cd8ab764386d4868df293746b21bf6eda0f64a718703",
+      "version": "1.0.0",
+      "sizeBytes": 3749
+    },
+    "abyss.sample.stayon": {
+      "asset": "stay-on.anur",
+      "sha256": "cc343082539cf41be8dfeb5ae473839cab719fd307404e2f1c2648b5db87dd88",
+      "version": "1.0.0",
+      "sizeBytes": 4433
     },
     "abyss.sample.volume": {
       "asset": "volume.anur",
