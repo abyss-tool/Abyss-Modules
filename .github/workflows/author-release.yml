@@ -33,9 +33,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout module repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Checkout registry tools
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: abyss-tool/Abyss-Modules
           ref: ${{ inputs.tools-ref }}
