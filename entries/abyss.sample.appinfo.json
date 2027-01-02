@@ -1,0 +1,22 @@
+{
+  "id": "abyss.sample.appinfo",
+  "name": "应用版本速查",
+  "version": "1.0.0",
+  "kind": "tool",
+  "category": "system",
+  "summary": "查十个常见应用装没装、版本名、版本号与目标 SDK；只读查询，不改动任何应用",
+  "description": "ANUR-1 官方模块：只声明 L0 的 pkg.info。下拉选应用后点按钮，宿主用 dumpsys package 截取前 256 KB 解析出安装状态、versionName、versionCode 与 targetSdk。没有 Shizuku / Root 时按 fallback 以演示模式打开。随 APK 内置。",
+  "author": {
+    "name": "Abyss 示例",
+    "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+  },
+  "capabilities": [
+    "ui.toast",
+    "pkg.info"
+  ],
+  "minApp": "0.12.80",
+  "official": true,
+  "builtin": true,
+  "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/app-info",
+  "publishedAt": "2027-01-02"
+}

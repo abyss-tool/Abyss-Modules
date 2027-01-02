@@ -4,6 +4,34 @@
   "generatedAt": "2027-01-02T00:00:00Z",
   "modules": [
     {
+      "id": "abyss.sample.appinfo",
+      "name": "应用版本速查",
+      "version": "1.0.0",
+      "kind": "tool",
+      "category": "system",
+      "summary": "查十个常见应用装没装、版本名、版本号与目标 SDK；只读查询，不改动任何应用",
+      "description": "ANUR-1 官方模块：只声明 L0 的 pkg.info。下拉选应用后点按钮，宿主用 dumpsys package 截取前 256 KB 解析出安装状态、versionName、versionCode 与 targetSdk。没有 Shizuku / Root 时按 fallback 以演示模式打开。随 APK 内置。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "pkg.info"
+      ],
+      "risk": "L0",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/app-info",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.appinfo-v1.0.0/abyss.sample.appinfo-1.0.0.anur",
+        "sha256": "ec0862c4a1e64fdb532348d84807eedd2f1b50b01916fa6fd270e5f290cdd86f",
+        "sizeBytes": 4301
+      },
+      "publishedAt": "2027-01-02"
+    },
+    {
       "id": "abyss.sample.battery",
       "name": "电量播报",
       "version": "1.2.0",
@@ -58,6 +86,91 @@
         "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.batteryspoof-v1.0.0/abyss.sample.batteryspoof-1.0.0.anur",
         "sha256": "d6d6c4f961adcbf809498d6fabe981b916a5232c5b5c198d2a77120b5ca161c5",
         "sizeBytes": 4954
+      },
+      "publishedAt": "2027-01-02"
+    },
+    {
+      "id": "abyss.sample.devstate",
+      "name": "开发者状态速查",
+      "version": "1.0.0",
+      "kind": "tool",
+      "category": "dev",
+      "summary": "只读 USB 调试、无线调试、开发者选项、充电常亮、省电模式、位置信息与开机次数，分两个按钮各查一组",
+      "description": "ANUR-1 官方模块：只声明 L0 的 settings.global.read 与 settings.secure.read，一个字都不写。七项读取拆成两个按钮，避免单次动作里串行做太多事；没有 Shizuku / Root 时按 fallback 以演示模式打开并说明原因。随 APK 内置。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "settings.global.read",
+        "settings.secure.read"
+      ],
+      "risk": "L0",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/dev-state",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.devstate-v1.0.0/abyss.sample.devstate-1.0.0.anur",
+        "sha256": "b9adeff0d7dd637d3ce250eb060665e88e628834d37925e353ee34bd6a94a7ad",
+        "sizeBytes": 3990
+      },
+      "publishedAt": "2027-01-02"
+    },
+    {
+      "id": "abyss.sample.guess",
+      "name": "猜数字",
+      "version": "1.0.0",
+      "kind": "game",
+      "category": "game",
+      "summary": "你想一个 1~100 的整数，模块用二分法来猜，最多 7 次；进度存在模块自己的键值存储里",
+      "description": "ANUR-1 官方模块：只声明 ui.toast，用来演示 kind 为 game 的模块和 anur.store / anur.ui.state 的用法。你按「大了 / 小了 / 对了」回答，模块每次取剩余范围的中间值；关掉再打开能接着猜。随 APK 内置。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast"
+      ],
+      "risk": "L0",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/guess-number",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.guess-v1.0.0/abyss.sample.guess-1.0.0.anur",
+        "sha256": "2ac8a5cf64b0ccd19208d3f17a7057f586abd7c2f4877f06515b9f1e51e92e72",
+        "sizeBytes": 3799
+      },
+      "publishedAt": "2027-01-02"
+    },
+    {
+      "id": "abyss.sample.hinttone",
+      "name": "提示音与震动试听",
+      "version": "1.0.0",
+      "kind": "toy",
+      "category": "toy",
+      "summary": "下拉选提示音、滑时长播放，五种震动强度，还能连播按键音；只播放，不改任何系统状态",
+      "description": "ANUR-1 官方模块：只声明 L0 的 media.tone 与 ui.haptic。卡片有提示音下拉、时长滑杆、震动强度下拉和三个按钮；连播按键音固定五个各 120 毫秒，避免碰到单次动作 3 秒的预算。随 APK 内置，从仓库安装不需要下载。",
+      "author": {
+        "name": "Abyss 示例",
+        "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+      },
+      "capabilities": [
+        "ui.toast",
+        "media.tone",
+        "ui.haptic"
+      ],
+      "risk": "L0",
+      "minApp": "0.12.80",
+      "official": true,
+      "builtin": true,
+      "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/hint-tone",
+      "download": {
+        "url": "https://github.com/abyss-tool/Abyss-Modules/releases/download/abyss.sample.hinttone-v1.0.0/abyss.sample.hinttone-1.0.0.anur",
+        "sha256": "668d250b621f60a93b1ec20714ec522387c4f292fe8608a8c3bdbc991b97a221",
+        "sizeBytes": 4474
       },
       "publishedAt": "2027-01-02"
     },
