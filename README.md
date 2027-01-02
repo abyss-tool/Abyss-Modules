@@ -51,16 +51,19 @@ registry.json ──(Ed25519 minisig · registry.json.minisig)──▶ App 先�
 5. **入库门禁**（`tools/validate_registry.py`）：词法与 JSON Schema、能力标签必须是宿主认识的 24 个之一、
    资产只认 GitHub Release 路径、条目 ↔ 包逐项一致（`verify_package.py` P1–P4）、能力表 ↔ 宿主源码一致。
 
-## 提交一个模块
+## 写一个模块并投稿（全程在 GitHub 上，不需要服务器）
 
-1. 按 [ANUR-1 规范](https://github.com/abyss-tool/Abyss-Tools/blob/main/docs/abyss-specs/07-%E6%95%B0%E6%8D%AE%E5%A5%91%E7%BA%A6/DC-022-anur-1%E6%A8%A1%E5%9D%97%E5%8C%85%E4%B8%8E%E5%AE%BF%E4%B8%BB%E6%95%B0%E6%8D%AE%E5%A5%91%E7%BA%A6.md)
-   写模块，用 [`anur_tool.py`](tools/anur_tool.py) `keygen` / `build` 打包并签名（私钥自己保管，永不提交）。
-2. 在**你自己的** GitHub 仓库建一个 Release，把 `.anur` 作为资产上传。
-3. 在 `entries/` 新增 `<模块 id>.json`（字段见 [`docs/ADDING_MODULES.md`](docs/ADDING_MODULES.md)），运行
-   `python3 tools/build_registry.py`，提 PR。
-4. CI 会下载你的包做 P1–P4 校验并核对派生产物；全绿后由维护者合并。App 端在索引缓存过期后即可看到。
+| 步骤 | 去处 |
+| --- | --- |
+| ① 从模板开始 | [abyss-tool/anur-module-template](https://github.com/abyss-tool/anur-module-template) —— 点 **Use this template** 即得可运行的最小模块 + 发布工作流 |
+| ② 看教程 | [docs/WRITE_A_MODULE.md](docs/WRITE_A_MODULE.md)（5 分钟）· 宿主 API 与能力表：[docs/HOST_API.md](docs/HOST_API.md) |
+| ③ 发布 | 在你的仓库打标签 `v1.0.0`，模板里的工作流会打包、签名、创建 Release（Secret `ANUR_AUTHOR_SEED`） |
+| ④ 投稿 | 打开 [投稿 Issue 表单](https://github.com/abyss-tool/Abyss-Modules/issues/new?template=module-submit.yml) 填写 —— 机器人下载你的包做哈希 / 签名 / 清单 ↔ 条目 / 能力表校验，通过即自动开 PR；或按 [docs/ADDING_MODULES.md](docs/ADDING_MODULES.md) 手写条目直接提 PR |
+| ⑤ 审核 | 维护者按 [发布政策](policy/README.md) 审核合并；索引重签后几分钟内出现在 App「模块仓库」里 |
 
-细节、字段说明与常见拒绝原因：[docs/ADDING_MODULES.md](docs/ADDING_MODULES.md)。发布政策与下架流程：[policy/README.md](policy/README.md)。
+规则要点：`capabilities` 是唯一权限来源（只能是能力表里的 24 个标签）；`abyss.*` 前缀保留给官方模块；
+`.anur` 必须发布在 GitHub Release；审核只核对「声明与包是否一致、是否违规」，不为模块功能作担保。
+字段说明与常见拒绝原因：[docs/ADDING_MODULES.md](docs/ADDING_MODULES.md)。
 
 ## 仓库布局
 
