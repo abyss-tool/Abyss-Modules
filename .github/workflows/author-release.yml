@@ -1,0 +1,146 @@
+name: Author Release (reusable)
+# 模块作者仓库的发布工作流（可复用）：打包 → 校验 → 创建 GitHub Release。
+# 在你自己的仓库里这样用（模板仓库已带）：
+#   jobs:
+#     release:
+#       uses: abyss-tool/Abyss-Modules/.github/workflows/author-release.yml@main
+#       with:
+#         module-dir: module
+#       secrets:
+#         ANUR_AUTHOR_SEED: ${{ secrets.ANUR_AUTHOR_SEED }}
+#       permissions:
+#         contents: write
+# 触发：标签 v<版本> 推送（版本必须与 manifest.json 的 version 一致）。
+# 纪律：Release 里已存在的同名资产不会被替换（App 与注册表按哈希核对字节；要换字节就发新版本）。
+on:
+  workflow_call:
+    inputs:
+      module-dir:
+        description: "模块目录（含 manifest.json）"
+        type: string
+        default: "module"
+      tools-ref:
+        description: "本仓库工具的 ref（anur_tool.py / verify_package.py / schema）"
+        type: string
+        default: "main"
+    secrets:
+      ANUR_AUTHOR_SEED:
+        required: true
+jobs:
+  release:
+    name: 打包并发布
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout module repository
+        uses: actions/checkout@v4
+      - name: Checkout registry tools
+        uses: actions/checkout@v4
+        with:
+          repository: abyss-tool/Abyss-Modules
+          ref: ${{ inputs.tools-ref }}
+          path: .anur-tools
+          sparse-checkout: |
+            tools
+            schema
+          sparse-checkout-cone-mode: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pynacl
+        run: python3 -m pip install --quiet pynacl
+      - name: Read manifest and resolve tag
+        id: meta
+        env:
+          MODULE_DIR: ${{ inputs.module-dir }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          ID=$(python3 -c "import json;print(json.load(open('$MODULE_DIR/manifest.json'))['id'])")
+          VERSION=$(python3 -c "import json;print(json.load(open('$MODULE_DIR/manifest.json'))['version'])")
+          NAME=$(python3 -c "import json;print(json.load(open('$MODULE_DIR/manifest.json'))['name'])")
+          TAG="${REF_NAME}"
+          if [ "${TAG#v}" != "$VERSION" ]; then
+            echo "::error::标签 $TAG 与 manifest.json 的 version $VERSION 不一致（标签应为 v$VERSION）"; exit 1
+          fi
+          echo "id=$ID" >> "$GITHUB_OUTPUT"; echo "version=$VERSION" >> "$GITHUB_OUTPUT"; echo "name=$NAME" >> "$GITHUB_OUTPUT"; echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+      - name: Build and verify .anur
+        env:
+          MODULE_DIR: ${{ inputs.module-dir }}
+          ANUR_AUTHOR_SEED: ${{ secrets.ANUR_AUTHOR_SEED }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          printf '%s' "$ANUR_AUTHOR_SEED" > "$RUNNER_TEMP/author.seed"
+          python3 .anur-tools/tools/anur_tool.py build --dir "$MODULE_DIR" --key "$RUNNER_TEMP/author.seed" --out "dist/${{ steps.meta.outputs.id }}-${{ steps.meta.outputs.version }}.anur"
+          rm -f "$RUNNER_TEMP/author.seed"
+          python3 .anur-tools/tools/anur_tool.py verify --pkg "dist/${{ steps.meta.outputs.id }}-${{ steps.meta.outputs.version }}.anur"
+      - name: Check package against registry rules (capability table + ANUR-1)
+        env:
+          MODULE_DIR: ${{ inputs.module-dir }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, sys
+          from pathlib import Path
+          sys.path.insert(0, ".anur-tools/tools")
+          import registry_common as rc, verify_package
+          manifest = json.loads(Path(os.environ["MODULE_DIR"], "manifest.json").read_text(encoding="utf-8"))
+          pkg = next(Path("dist").glob("*.anur"))
+          entry = {"id": manifest["id"], "version": manifest["version"], "author": manifest["author"], "capabilities": manifest["capabilities"], "download": {"url": "https://github.com/x/y/releases/download/v0/x.anur", "sha256": rc.sha256_bytes(pkg.read_bytes()), "sizeBytes": len(pkg.read_bytes())}}
+          errors = rc.validate_entry({**entry, "name": manifest["name"], "kind": manifest["kind"], "category": "system", "summary": manifest.get("summary") or manifest["name"], "minApp": "0.12.80", "official": False, "builtin": False, "source": "https://github.com/x/y", "publishedAt": "1970-01-01"}, rc.load_capabilities(), {})
+          errors += verify_package.check(entry, pkg.read_bytes())
+          if errors:
+              print("\n".join("::error::" + e for e in errors)); sys.exit(1)
+          print("✓ 能力表与 ANUR-1 校验通过：" + ", ".join(manifest["capabilities"]))
+          PY
+      - name: Refuse to replace an existing release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          ASSET: ${{ steps.meta.outputs.id }}-${{ steps.meta.outputs.version }}.anur
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx "$ASSET"; then
+            echo "::error::Release $TAG 已存在同名资产 $ASSET —— 已发布的字节不会被替换；请递增 version 并打新标签"; exit 1
+          fi
+      - name: Create release and upload asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          NAME: ${{ steps.meta.outputs.name }}
+          VERSION: ${{ steps.meta.outputs.version }}
+          ASSET: ${{ steps.meta.outputs.id }}-${{ steps.meta.outputs.version }}.anur
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "dist/$ASSET" --clobber=false
+          else
+            printf '%s\n\n%s\n' "${NAME} ${VERSION}" "由 anur-module-template 的发布工作流打包签名（ANUR-1）。" > "$RUNNER_TEMP/notes.md"
+            gh release create "$TAG" "dist/$ASSET" --title "${NAME} ${VERSION}" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+      - name: Next steps (submit to the registry)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          ID: ${{ steps.meta.outputs.id }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          ASSET="${ID}-${VERSION}.anur"
+          URL="https://github.com/${{ github.repository }}/releases/download/${TAG}/${ASSET}"
+          SHA=$(sha256sum "dist/$ASSET" | cut -d' ' -f1)
+          SIZE=$(stat -c %s "dist/$ASSET")
+          {
+            echo "## 已发布 ${ASSET}"
+            echo ""
+            echo "| 字段 | 值 |"
+            echo "| --- | --- |"
+            echo "| 下载地址 | ${URL} |"
+            echo "| 整包 SHA-256 | \`${SHA}\` |"
+            echo "| 字节数 | ${SIZE} |"
+            echo ""
+            echo "打开投稿表单，把上面的值填进去：<https://github.com/abyss-tool/Abyss-Modules/issues/new?template=module-submit.yml>"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "url=${URL}" >> "$GITHUB_OUTPUT"; echo "sha256=${SHA}" >> "$GITHUB_OUTPUT"; echo "size=${SIZE}" >> "$GITHUB_OUTPUT"
