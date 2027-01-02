@@ -4,6 +4,19 @@
 单个模块的版本变化见 `entries/` 与各模块自己的 Release，不在此登记。
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，日期用 UTC。
 
+## [1.0.3] - 2027-01-02
+
+### 变更
+
+- 投稿机器人在仓库勾选「Allow GitHub Actions to create and approve pull requests」后直接开 PR
+  （未勾选时仍回退为推送分支 + 对比链接）；已用真实投稿（Issue #11 → PR #12）验证。
+- `Registry CI` 的签名模式：只有 main 的推送用 `--require-signature`，PR 与手动触发的运行用 `--signature-advisory`
+  （机器人开出的 PR 不触发 CI，维护者手动运行时不再因未重签而先红）。
+
+### 新增
+
+- 维护者审核清单与重签流程 `docs/REVIEW_CHECKLIST.md`；Dependabot 每周检查 GitHub Actions 版本。
+
 ## [1.0.2] - 2027-01-02
 
 ### 新增

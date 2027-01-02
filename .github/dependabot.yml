@@ -1,0 +1,11 @@
+# 依赖更新：GitHub Actions 每周检查一次（本仓 Python 工具只用标准库 + CI 里临时安装的 pynacl / jsonschema / pyyaml，没有锁文件）
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(actions)"

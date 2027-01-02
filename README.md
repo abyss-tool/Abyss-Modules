@@ -63,8 +63,10 @@ registry.json ──(Ed25519 minisig · registry.json.minisig)──▶ App 先�
 | ① 从模板开始 | [abyss-tool/anur-module-template](https://github.com/abyss-tool/anur-module-template) —— 点 **Use this template** 即得可运行的最小模块 + 发布工作流 |
 | ② 看教程 | [docs/WRITE_A_MODULE.md](docs/WRITE_A_MODULE.md)（5 分钟）· 宿主 API 与能力表：[docs/HOST_API.md](docs/HOST_API.md) |
 | ③ 发布 | 在你的仓库打标签 `v1.0.0`，模板里的工作流会打包、签名、创建 Release（Secret `ANUR_AUTHOR_SEED`） |
-| ④ 投稿 | 打开 [投稿 Issue 表单](https://github.com/abyss-tool/Abyss-Modules/issues/new?template=module-submit.yml) 填写 —— 机器人下载你的包做哈希 / 签名 / 清单 ↔ 条目 / 能力表校验，通过即推送登记分支并（仓库允许时）自动开 PR，否则在 Issue 里给出对比链接；或按 [docs/ADDING_MODULES.md](docs/ADDING_MODULES.md) 手写条目直接提 PR |
+| ④ 投稿 | 打开 [投稿 Issue 表单](https://github.com/abyss-tool/Abyss-Modules/issues/new?template=module-submit.yml) 填写 —— 机器人下载你的包做哈希 / 签名 / 清单 ↔ 条目 / 能力表校验，通过即自动开 PR（结果评论在 Issue 里）；或按 [docs/ADDING_MODULES.md](docs/ADDING_MODULES.md) 手写条目直接提 PR |
 | ⑤ 审核 | 维护者按 [发布政策](policy/README.md) 审核合并；索引重签后几分钟内出现在 App「模块仓库」里 |
+
+维护者请看 [审核清单与重签流程](docs/REVIEW_CHECKLIST.md)（机器人已校验什么、人还要看什么、合并后怎么重签）。
 
 规则要点：`capabilities` 是唯一权限来源（只能是能力表里的 24 个标签）；`abyss.*` 前缀保留给官方模块；
 `.anur` 必须发布在 GitHub Release；审核只核对「声明与包是否一致、是否违规」，不为模块功能作担保。
@@ -104,6 +106,9 @@ GitHub Actions 是唯一的合并判决：PR 与 push 都跑 [Registry CI](.gith
 - [abyss-tool/Abyss-Tools](https://github.com/abyss-tool/Abyss-Tools) —— 宿主 App（`:core:anur` 运行时与安装链、`samples/anur` 内置示例源码）
 - [abyss-tool/Abyss-Plugins](https://github.com/abyss-tool/Abyss-Plugins) —— 插件中心（APK 插件索引，与本仓平行的另一条生态线）
 - [abyss-tool/Abyss-Tools-Release](https://github.com/abyss-tool/Abyss-Tools-Release) —— App 发布仓
+- [abyss-tool/anur-module-template](https://github.com/abyss-tool/anur-module-template) —— 模块模板仓库（Use this template）
+- [abyss-tool/anur-module-example](https://github.com/abyss-tool/anur-module-example) —— 从模板生成、已走完整条发布与投稿链路的示例
+- [生态主页](https://abyss-tool.github.io/) —— 主程序 / 插件 / 模块的统一入口（每日从索引重新生成）
 
 ## 许可
 
