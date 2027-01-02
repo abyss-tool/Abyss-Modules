@@ -1,0 +1,175 @@
+name: 投稿模块（自动校验）
+description: 把你的 .anur 模块登记进 anurjs 模块仓库。提交后机器人会下载并校验你的包，通过则自动开一个 PR 等待审核。
+title: "[投稿] <模块名> <版本>"
+labels: ["module-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        投稿前请确认：
+        - `.anur` 已经发布到 **GitHub Release**（地址形如 `https://github.com/<owner>/<repo>/releases/download/<tag>/<file>.anur`）；
+        - 下面的「能力声明」必须覆盖脚本实际调用的**全部**能力——机器人会下载你的包逐项核对；
+        - 规则见 [发布政策](https://github.com/abyss-tool/Abyss-Modules/blob/main/policy/README.md)，字段说明见 [提交指南](https://github.com/abyss-tool/Abyss-Modules/blob/main/docs/ADDING_MODULES.md)。
+  - type: input
+    id: module-id
+    attributes:
+      label: 模块 id
+      description: "与包内 manifest.json 的 id 逐字相等；小写字母 / 数字 / _ / .，建议反向域名。abyss. 前缀保留给官方模块。"
+      placeholder: com.yourname.yourmodule
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 模块名称
+      placeholder: 你好模块
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 语义化版本，与包内清单一致
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 类型
+      options:
+        - tool
+        - toy
+        - game
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      options:
+        - system
+        - performance
+        - battery
+        - network
+        - media
+        - automation
+        - data
+        - dev
+        - toy
+        - game
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: 一句话简介
+      description: 最多 120 字，列表页显示这一行
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 详细说明
+      description: 可选，最多 600 字
+  - type: input
+    id: author-name
+    attributes:
+      label: 作者名
+    validations:
+      required: true
+  - type: input
+    id: author-key
+    attributes:
+      label: 作者公钥
+      description: "签包用的 Ed25519 公钥（ed25519: 开头），与包内清单 author.key 一致"
+      placeholder: "ed25519:"
+    validations:
+      required: true
+  - type: checkboxes
+    id: capabilities
+    attributes:
+      label: 能力声明
+      description: 必须包含脚本实际用到的全部能力；风险等级由注册表按能力表推导，作者不能自报
+      options:
+        - ui.toast
+        - ui.haptic
+        - ui.notify
+        - ui.open
+        - net.fetch
+        - media.tone
+        - bus.emit
+        - bus.subscribe
+        - settings.global.read
+        - settings.secure.read
+        - settings.system.read
+        - display.brightness.read
+        - pkg.info
+        - pkg.list
+        - device.status
+        - settings.global.write
+        - settings.secure.write
+        - settings.system.write
+        - device.battery
+        - display.density
+        - media.volume
+        - pkg.freeze
+        - pkg.hide
+        - display.size
+    validations:
+      required: true
+  - type: input
+    id: min-app
+    attributes:
+      label: 最低宿主版本
+      description: 能运行该模块的最低 App 版本；低于它的 App 不显示这个模块
+      placeholder: "0.12.80"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 源码地址
+      description: https 开头、可公开访问的源码页面
+      placeholder: https://github.com/you/yourmodule
+    validations:
+      required: true
+  - type: input
+    id: homepage
+    attributes:
+      label: 主页
+      description: 可选，https 开头
+  - type: input
+    id: download
+    attributes:
+      label: ".anur 下载地址"
+      description: "GitHub Release 资产地址（注册表与 App 只认这种路径）"
+      placeholder: https://github.com/you/yourmodule/releases/download/v1.0.0/yourmodule-1.0.0.anur
+    validations:
+      required: true
+  - type: input
+    id: sha256
+    attributes:
+      label: 整包 SHA-256
+      description: "`sha256sum yourmodule-1.0.0.anur` 的输出（64 位小写十六进制）"
+      placeholder: "0123abcd…"
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: 字节数
+      description: "`stat -c %s yourmodule-1.0.0.anur`（macOS：`stat -f %z`）"
+      placeholder: "4096"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 投稿前确认
+      options:
+        - 我是这个模块的作者，或已获得作者授权
+        - 我已阅读并同意发布政策（不含恶意行为；能力声明与实际行为一致；源码公开）
+        - 我知道审核只核对「声明与包是否一致、是否违规」，不为模块的功能或安全性作担保
+    validations:
+      required: true

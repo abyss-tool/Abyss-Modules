@@ -33,8 +33,8 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install deps (pynacl 验签 / jsonschema Schema / pytest 单测)
-        run: python3 -m pip install --quiet pynacl jsonschema pytest
+      - name: Install deps (pynacl 验签 / jsonschema Schema / pytest 单测 / pyyaml 表单零漂移)
+        run: python3 -m pip install --quiet pynacl jsonschema pytest pyyaml
 
       - name: Python syntax pre-check (py_compile all tools)
         run: python3 -m py_compile tools/*.py
@@ -47,6 +47,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 tools/sync_official.py --token "$GITHUB_TOKEN"
 
+      - name: Host API doc zero-drift (docs/HOST_API.md capability table)
+        run: python3 tools/build_docs.py --check
       - name: Validate registry (schema / drift / host capability table / signature / community packages)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

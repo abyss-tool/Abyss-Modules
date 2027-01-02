@@ -1,0 +1,160 @@
+name: Submit Bot
+# Issue 投稿机器人（无服务器）：作者按「投稿模块」表单开 Issue → 本工作流下载 Release 资产做全量校验
+# → 通过则以 GITHUB_TOKEN 在本仓开分支 + PR（entries/<id>.json 与派生产物），等待人工审核合并。
+#
+# 边界（如实）：
+#   - 用 GITHUB_TOKEN 开出的 PR 不会再触发 Registry CI（GitHub 防递归）；校验在本工作流里已经跑过一遍，
+#     结果写进 PR 正文；维护者需要时可对 PR 分支手动 workflow_dispatch Registry CI。
+#   - 机器人只做「机械校验」，不做审核：合并由维护者决定（政策 policy/README.md §3）。
+#   - PR 合并后由 close-issue 作业把投稿 Issue 关闭并留言。
+on:
+  issues:
+    types: [opened, edited, reopened]
+  pull_request:
+    types: [closed]
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: 校验投稿并开 PR
+    if: github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'module-submission')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    outputs:
+      exit: ${{ steps.validate.outputs.exit }}
+      summary: ${{ steps.validate.outputs.summary }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install deps
+        run: python3 -m pip install --quiet pynacl jsonschema
+      - name: Write issue payload
+        env:
+          ISSUE_JSON: ${{ toJSON(github.event.issue) }}
+        run: printf '%s' "$ISSUE_JSON" > "$RUNNER_TEMP/issue.json"
+      - name: Validate submission (entry rules + package P1–P4)
+        id: validate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          python3 tools/submit_bot.py --issue-json "$RUNNER_TEMP/issue.json" --token "$GITHUB_TOKEN" > "$RUNNER_TEMP/result.txt" 2>&1
+          code=$?
+          echo "exit=$code" >> "$GITHUB_OUTPUT"
+          tail -n 1 "$RUNNER_TEMP/result.txt" | grep -q '^{' && tail -n 1 "$RUNNER_TEMP/result.txt" > "$RUNNER_TEMP/summary.json" || echo '{}' > "$RUNNER_TEMP/summary.json"
+          echo "summary=$(cat "$RUNNER_TEMP/summary.json" | tr -d '\n')" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/result.txt"
+          exit 0
+      - name: Rebuild derived files (registry.json / README / catalog / docs)
+        if: steps.validate.outputs.exit == '0'
+        run: |
+          python3 tools/build_registry.py
+          python3 tools/build_docs.py
+      - name: Validate registry on the resulting tree (signature advisory until merge)
+        if: steps.validate.outputs.exit == '0'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 tools/sync_official.py --token "$GITHUB_TOKEN" >> "$RUNNER_TEMP/result.txt" 2>&1
+          set -o pipefail
+          python3 tools/validate_registry.py --schema --cross-check --verify-packages --signature-advisory --token "$GITHUB_TOKEN" | tee -a "$RUNNER_TEMP/result.txt"
+      - name: Compose PR body
+        if: steps.validate.outputs.exit == '0'
+        id: body
+        uses: actions/github-script@v7
+        env:
+          SUMMARY: ${{ steps.validate.outputs.summary }}
+        with:
+          script: |
+            const fs = require('fs');
+            const summary = JSON.parse(process.env.SUMMARY || '{}');
+            const issue = context.event.issue;
+            const caps = (summary.capabilities || []).map(c => '`' + c + '`').join('、');
+            const body = [
+              '## 机器人投稿（自动校验通过）',
+              '',
+              `- 投稿 Issue：#${issue.number}（@${issue.user.login}）`,
+              `- 模块：**${summary.name}** \`${summary.id}\` v${summary.version} · 分类 ${summary.category} · 风险 ${summary.risk}`,
+              `- 能力：${caps}`,
+              `- 包体：${summary.sizeBytes} 字节 · SHA-256 \`${summary.sha256}\``,
+              `- 作者：${summary.author}`,
+              '',
+              '### 校验结果（本工作流实际输出）',
+              '```',
+              fs.readFileSync(process.env.RUNNER_TEMP + '/result.txt', 'utf8').trim(),
+              '```',
+              '',
+              '> 机器人只做机械校验（哈希 / 作者签名 / 清单 ↔ 条目 / 能力表）；是否收录由维护者按 [发布政策](policy/README.md) 审核。' +
+              ' 合并后索引会重签。用 GITHUB_TOKEN 开出的 PR 不会自动触发 Registry CI，需要时请对本分支手动运行。'
+            ].join('\n');
+            fs.writeFileSync(process.env.RUNNER_TEMP + '/pr-body.md', body);
+      - name: Create / update PR
+        if: steps.validate.outputs.exit == '0'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: submission/${{ fromJSON(steps.validate.outputs.summary).id }}-v${{ fromJSON(steps.validate.outputs.summary).version }}
+          delete-branch: true
+          commit-message: "feat(registry): [bot] 登记 ${{ fromJSON(steps.validate.outputs.summary).name }} ${{ fromJSON(steps.validate.outputs.summary).version }}"
+          title: "feat(registry): [bot] 登记 ${{ fromJSON(steps.validate.outputs.summary).name }} ${{ fromJSON(steps.validate.outputs.summary).version }}"
+          body-path: ${{ runner.temp }}/pr-body.md
+          labels: |
+            module-submission
+      - name: Comment result on the issue
+        if: always()
+        uses: actions/github-script@v7
+        env:
+          SUMMARY: ${{ steps.validate.outputs.summary }}
+        with:
+          script: |
+            const fs = require('fs');
+            const issue = context.event.issue;
+            const resultPath = process.env.RUNNER_TEMP + '/result.txt';
+            const output = fs.existsSync(resultPath) ? fs.readFileSync(resultPath, 'utf8').trim() : '（校验步骤未产生输出，请查看 Actions 日志）';
+            const exit = '${{ steps.validate.outputs.exit }}';
+            const octokit = github.rest;
+            const { data: comments } = await octokit.issues.listComments({ ...context.repo, issue_number: issue.number });
+            const marker = '<!-- anur-submit-bot -->';
+            const prev = comments.find(c => c.body.includes(marker));
+            if (exit === '0') {
+              const summary = JSON.parse(process.env.SUMMARY || '{}');
+              const body = marker + '\n✅ 校验通过：`' + summary.id + '` v' + summary.version +
+                '\n\n已自动开 PR（分支 `submission/' + summary.id + '-v' + summary.version + '`），等待维护者审核合并。\n\n<details><summary>校验输出</summary>\n\n```\n' + output + '\n```\n</details>';
+              if (prev) await octokit.issues.updateComment({ ...context.repo, comment_id: prev.id, body });
+              else await octokit.issues.createComment({ ...context.repo, issue_number: issue.number, body });
+              await octokit.issues.removeLabel({ ...context.repo, issue_number: issue.number, name: 'submission-invalid' }).catch(() => {});
+            } else {
+              const body = marker + '\n❌ 投稿校验未通过，请按下面的提示修改后**编辑 Issue**（会自动重新校验）：\n\n```\n' + output + '\n```';
+              if (prev) await octokit.issues.updateComment({ ...context.repo, comment_id: prev.id, body });
+              else await octokit.issues.createComment({ ...context.repo, issue_number: issue.number, body });
+              await octokit.issues.addLabels({ ...context.repo, issue_number: issue.number, labels: ['submission-invalid'] }).catch(() => {});
+            }
+
+  close-issue:
+    name: 合并后关闭投稿 Issue
+    if: github.event_name == 'pull_request' && github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'submission/')
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: read
+    steps:
+      - name: Close the linked submission issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const m = pr.body.match(/投稿 Issue：#(\d+)/);
+            if (!m) { core.info('PR 正文没有投稿 Issue 引用，跳过'); return; }
+            const n = Number(m[1]);
+            await github.rest.issues.createComment({ ...context.repo, issue_number: n,
+              body: `🎉 已合并（PR #${pr.number}），模块已进入注册表；索引重签后几分钟内出现在「模块仓库」里。` });
+            await github.rest.issues.update({ ...context.repo, issue_number: n, state: 'closed' });
