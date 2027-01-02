@@ -28,6 +28,7 @@
 | [连通性检测](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/netcheck) | `abyss.sample.netcheck` | 1.0.0 | network | L0 只读 | 官方 · 内置 |
 | [一键提速](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/perf-mode) | `abyss.sample.perfmode` | 1.2.0 | performance | L1 可回滚写入 | 官方 · 内置 |
 | [音量预设](https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/volume) | `abyss.sample.volume` | 1.0.0 | media | L1 可回滚写入 | 官方 · 内置 |
+| [你好模块（示例）](https://github.com/abyss-tool/anur-module-example) | `dev.abysstools.hello` | 0.1.0 | system | L0 只读 | 社区 |
 <!-- anur-registry:modules-end -->
 
 > 表格由 `python3 tools/build_registry.py` 从 `entries/` 生成（门禁核对零漂移）。完整的分类目录与筛选见 [模块目录页](https://abyss-tool.github.io/Abyss-Modules/)。
