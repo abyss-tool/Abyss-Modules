@@ -77,7 +77,7 @@ jobs:
           script: |
             const fs = require('fs');
             const summary = JSON.parse(process.env.SUMMARY || '{}');
-            const issue = context.event.issue;
+            const issue = context.payload.issue;
             const caps = (summary.capabilities || []).map(c => '`' + c + '`').join('、');
             const body = [
               '## 机器人投稿（自动校验通过）',
@@ -117,7 +117,7 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const issue = context.event.issue;
+            const issue = context.payload.issue;
             const resultPath = process.env.RUNNER_TEMP + '/result.txt';
             const output = fs.existsSync(resultPath) ? fs.readFileSync(resultPath, 'utf8').trim() : '（校验步骤未产生输出，请查看 Actions 日志）';
             const exit = '${{ steps.validate.outputs.exit }}';
