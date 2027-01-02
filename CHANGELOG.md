@@ -4,6 +4,20 @@
 单个模块的版本变化见 `entries/` 与各模块自己的 Release，不在此登记。
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，日期用 UTC。
 
+## [1.0.2] - 2027-01-02
+
+### 新增
+
+- 可复用的作者发布工作流 `.github/workflows/author-release.yml`（`workflow_call`）：模块仓库打标签即打包、
+  校验、创建 Release 并上传 `.anur`；模板仓库 [abyss-tool/anur-module-template](https://github.com/abyss-tool/anur-module-template) 默认接入。
+- Issue 投稿表单 `.github/ISSUE_TEMPLATE/module-submit.yml` 与投稿机器人 `submit-bot.yml` / `tools/submit_bot.py`：
+  作者不需要任何令牌，机器人下载 Release 资产做哈希 / 作者签名 / 清单 ↔ 条目 / 能力表核对，结果评论回 Issue。
+
+### 变更
+
+- 投稿机器人在仓库未勾选「Allow GitHub Actions to create and approve pull requests」时不再失败：
+  照常把登记分支推到本仓，并在 Issue 里给出对比链接由维护者一键开 PR；PR 合并后自动关闭对应投稿 Issue 并删除分支。
+
 ## [1.0.1] - 2027-01-02
 
 ### 修复

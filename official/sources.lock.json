@@ -1,6 +1,6 @@
 {
   "repo": "abyss-tool/Abyss-Tools",
-  "ref": "cd5719dc73e442d051123812dbeeeecd7022d576",
+  "ref": "d614705764c309d2af847c27432cc76caf254567",
   "pinsPath": "feature/anur/src/main/kotlin/com/abyss/tools/feature/anur/AnurBuiltinPins.kt",
   "hostCapabilityPath": "core/anur/src/main/kotlin/com/abyss/tools/core/anur/AnurCapability.kt",
   "assetsPath": "app/src/main/assets/anur"

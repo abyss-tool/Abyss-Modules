@@ -1,0 +1,23 @@
+{
+  "id": "abyss.sample.hinttone",
+  "name": "提示音与震动试听",
+  "version": "1.0.0",
+  "kind": "toy",
+  "category": "toy",
+  "summary": "下拉选提示音、滑时长播放，五种震动强度，还能连播按键音；只播放，不改任何系统状态",
+  "description": "ANUR-1 官方模块：只声明 L0 的 media.tone 与 ui.haptic。卡片有提示音下拉、时长滑杆、震动强度下拉和三个按钮；连播按键音固定五个各 120 毫秒，避免碰到单次动作 3 秒的预算。随 APK 内置，从仓库安装不需要下载。",
+  "author": {
+    "name": "Abyss 示例",
+    "key": "ed25519:l44gPDN+JlziEeotLQa+XaPdNY1yLw1Wgci6SjPSzMc="
+  },
+  "capabilities": [
+    "ui.toast",
+    "media.tone",
+    "ui.haptic"
+  ],
+  "minApp": "0.12.80",
+  "official": true,
+  "builtin": true,
+  "source": "https://github.com/abyss-tool/Abyss-Tools/tree/main/samples/anur/hint-tone",
+  "publishedAt": "2027-01-02"
+}
